@@ -1,19 +1,11 @@
 # 异构融合多路感知高级智驾系统
 
-**小紫智驾 · RK3568 × PG2L100H × MSPM0G3507**
+**第九届（2026）全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计赛道**<br>
+**紫光同创赛题3（赛题三）** · 以紫光同创 FPGA 为核心的高级辅助驾驶系统
 
-[![紫光号整车与前双目摄像头](docs/images/banner.png)](https://github.com/Macchiato-7782/rk3568-fpga-adas/releases/download/v1.0.0/demo.mp4)
-
-**[下载 3 分钟实车演示](https://github.com/Macchiato-7782/rk3568-fpga-adas/releases/download/v1.0.0/demo.mp4)** · [下载模型](https://github.com/Macchiato-7782/rk3568-fpga-adas/releases/tag/v1.0.0) · [上板指南](docs/BUILD.md) · [训练与量化](training/README.md) · [技术文档](docs/design/00_README_文档索引.md)
+[3 分钟实车演示](https://github.com/Macchiato-7782/rk3568-fpga-adas/releases/download/v1.0.0/demo.mp4)　·　[下载 RKNN](https://github.com/Macchiato-7782/rk3568-fpga-adas/releases/tag/v1.0.0)　·　[上板指南](docs/BUILD.md)　·　[训练与量化](training/README.md)　·　[设计文档](docs/design/00_README_文档索引.md)
 
 ## 作品简介
-
-| 参赛信息 | 内容 |
-|:---|:---|
-| **作品名称** | 异构融合多路感知高级智驾系统 |
-| **参赛厂商** | 紫光同创 |
-| **参赛平台** | RK3568_MES2L100H |
-| **开发方向** | 以紫光同创 FPGA 为核心的高级辅助驾驶系统 |
 
 本作品基于紫光同创 **MES2L50H_100H（RK3568 + FPGA）** 平台，构建软硬协同的高级辅助驾驶系统与智能车机。
 
@@ -23,21 +15,34 @@
 
 激光、红外测距与视觉检测融合，在 **3D 数字孪生** 中贴合真实距离，支撑红灯停走、虚实变道、斑马线减速、行人刹停、碰撞预警与路口分流，并以鸟瞰地图、箭头和物理灯带呈现。
 
-车机**「小紫」**提供智能语音预警与交互。小车由 **MSPM0G3507** 控制，编码器速度闭环 + TB6612 驱动，接收决策帧并联动转向/刹车灯/蜂鸣器报警。
+车机「小紫」提供智能语音预警与交互。小车由 **MSPM0G3507** 控制，编码器速度闭环 + TB6612 驱动，接收决策帧并联动转向/刹车灯/蜂鸣器报警。
 
-整机采用**「上位机决策 + 下位机执行」**双层架构，兼顾低延迟、安全冗余与工程可落地，可在沙盘完成变道、红绿灯启停、路口分流与避障演示。
+整机采用「上位机决策 + 下位机执行」双层架构，兼顾低延迟、安全冗余与工程可落地，可在沙盘完成变道、红绿灯启停、路口分流与避障演示。
 
-> 以上为参赛作品简介。当前公开源码的实现范围和下位机版本差异见[复刻指南](docs/BUILD.md#验证范围)。
+## 车身结构与实车联动
 
-## RK3568 座舱实拍
+| 整车布局 · 00:18 | 转向与刹车灯带 · 00:28 |
+|:---:|:---:|
+| ![紫光同创赛题三作品的前双目、后视、异构板、激光与双侧红外安装位置](docs/images/demo-chassis.jpg) | ![沿车架下缘安装的 WS2812B 车身灯带](docs/images/demo-strip.jpg) |
+| 前双目位于屏幕后方，车头下方布置一路激光和两路红外。 | 15 颗灯珠分成三组，两侧各 5 颗黄闪指示转向，中间 5 颗红灯指示制动。 |
 
-观察屏幕上方的风险提示、中间的动作箭头和左下角的俯视车道。下面两组画面来自板端网流演示，点击可看原图。
+| 障碍物在 3D 座舱中的位置 · 01:38 | 斑马线减速与刹车灯 · 02:02 |
+|:---:|:---:|
+| ![手靠近车头探头时，RK3568 显示左侧和前方障碍物](docs/images/demo-obstacle.jpg) | ![斑马线减速时的 RK3568 鸟瞰图、虚拟刹车灯和车身灯带实拍](docs/images/demo-brake.jpg) |
+| 右下角是探头前的实物，屏幕上的紫色区域表示检测到的障碍方位。 | 屏幕下方的虚拟刹车灯和右下角车尾的红灯同时亮起。 |
+
+在 **RK3568_MES2L100H** 平台上，RK3568 每秒发送 50 帧决策数据。沿着 [串口发帧](rk3568/ADAS_sw_test/veh_link.cpp) → [M0 接收](mcu/Driver/adas/adas_link.c) → [灯光任务](mcu/Driver/task/app_tasks.c#L685) → [WS2812B 驱动](mcu/Driver/ws2812/ws2812.c#L90)，可以追踪一次制动指令如何点亮车尾红灯。
+
+<details>
+<summary>RK3568 座舱实拍 · 实线禁变、虚线变道、红灯停车与路口选灯</summary>
 
 | 实线 · 拒绝变道，提示保持车道 | 虚线 · 允许变道，显示右转箭头 |
 |:---:|:---:|
 | ![实线禁变](docs/images/rk-solid.jpg) | ![虚线右转](docs/images/rk-dashed.jpg) |
 | **红灯 · 路口显示停车标志** | **左转车道 · 匹配左侧信号并指示方向** |
 | ![红灯停车](docs/images/rk-stop.jpg) | ![左道选灯](docs/images/rk-junction.jpg) |
+
+</details>
 
 <details>
 <summary>演示视频时间轴与对应源码</summary>
@@ -51,6 +56,8 @@
 | 02:20 | 小紫的离线识别、风险提示和交互 | [语音服务](voice/voice_service.py) · [指令词表](voice/指令词表.md) |
 
 </details>
+
+> **复刻说明**　视频展示参赛整车效果。现存下位机源码缺少新版传感器回传和部分路口控制逻辑，详见[版本差异](docs/BUILD.md#验证范围)。
 
 ## 从哪里开始
 
@@ -98,9 +105,14 @@ flowchart LR
 - **感知与决策**　通用目标、交通设施和车道模型分工处理，配合红绿灯判色、虚实线判断和距离信息，实现停车、限速、变道提示及防碰撞预警。
 - **车机与执行**　Qt 展示车道、风险方向和障碍物距离。小紫用本地语音模型识别指令，车端独立完成速度闭环、测距保护与灯光控制。
 
+<details>
+<summary>硬件照片 · 前双目、异构板与沙盘</summary>
+
 | 前双目与车架 | RK3568 + FPGA 异构板 | 沙盘路口 |
 |:---:|:---:|:---:|
 | ![前双目与排线](docs/images/cameras.jpg) | ![开发板](docs/images/board.jpg) | <img src="docs/images/track.jpg" alt="沙盘中的限速、锥桶和斑马线" height="208"> |
+
+</details>
 
 <details>
 <summary>展开 3D 距离融合与双侧告警渲染样例</summary>
@@ -111,9 +123,11 @@ flowchart LR
 
 </details>
 
-> **复刻边界**　本项目用于封闭沙盘教学和竞赛。当前下位机源码实现了决策帧接收，缺少新版状态和事件回传，不能据此复现视频中的全部联动。FPGA 可下载比赛码流，重新综合需本地生成厂商 IP。大模型和视频放在 Release，原始训练图库需另行取得。
+> 本项目仅用于封闭沙盘教学和竞赛。重新综合需本地生成厂商 IP，原始训练图库需另行取得。
 
 ## 致谢与许可
+
+[赛事信息](https://news.scnu.edu.cn/73732/4) · [2026 FPGA 创新设计赛道报名通知](https://aao.nuaa.edu.cn/_t2299/2026/0920/c11066a411397/page.htm)
 
 感谢紫光同创、Rockchip、TI、Ultralytics、UFLDv2、sherpa-onnx、FreeRTOS 及各数据集作者。详细引用见 [来源与致谢](NOTICE.md)。
 
