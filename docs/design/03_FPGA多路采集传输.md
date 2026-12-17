@@ -1,5 +1,7 @@
 # FPGA 多路采集传输
 
+> 比赛设计记录 · [返回项目](../../README.md) · [当前复刻步骤与已知差异](../BUILD.md)。文中的包名、历史路径与联调目标保留原记录。
+
 > 平台：紫光同创 Logos2 **PG2L100H-6FBG484**（板卡 MES2L50H_100H），PDS 2022.2-SP6.1
 > 范围：多路 OV5640/以太网采集 → 四象限拼接/双目融合 → DDR3 帧缓存 → PCIe DMA → RK3568
 > 基线：`ADAS_Full_Package_20261027/02_FPGA_Project`；多路/7 路主工程在 `fpga_ziguan/Power inspection Dji/Camera_ddr_dma_pcie_rk3568`
