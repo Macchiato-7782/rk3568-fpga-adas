@@ -4,6 +4,7 @@
 import glob, os, random
 import cv2
 import numpy as np
+os.environ.setdefault("YOLO_CONFIG_DIR", os.path.abspath(".yolo-config"))
 from ultralytics import YOLO
 
 BASE = os.path.dirname(os.path.abspath(__file__))

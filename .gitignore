@@ -25,7 +25,7 @@ rk3568/ADAS_sw_test/ufld*.rknn
 voice/models/
 voice/lib/
 voice/audio/
-voice/audio_samples/
+.yolo-config/
 voice/sim/audio/
 training/signs/adas/
 training/signs/adas14/

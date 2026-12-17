@@ -56,7 +56,7 @@ def asr_check(eng):
     m = dict(CFG["asr"])
     d = ROOT / m["dir"]
     rec = eng.rec
-    wavs = sorted((d / "test_wavs").glob("*.wav"))[:2]
+    wavs = sorted((ROOT / "audio_samples").glob("cmd_*.wav"))
     texts = []
     for w in wavs:
         s = rec.create_stream()
@@ -78,6 +78,7 @@ def main():
         pass
     print("[selftest] kws=%s asr=%s" %
           (CFG["kws"].get("provider"), CFG["asr"].get("provider")))
+    hits = 0
     try:
         k = build_engine(CFG, ROOT, "kws", str(ROOT / "config.json"))
         hits = kws_check(k)
@@ -92,6 +93,7 @@ def main():
         print("  ASR:", "PASS" if ok_asr else "FAIL(empty)")
     except Exception as e:
         print("  ASR FAIL:", e)
+    ok_asr = ok_asr and hits >= 1
     print("[selftest]", "PASS" if ok_asr else "FAIL")
     return 0 if ok_asr else 1
 

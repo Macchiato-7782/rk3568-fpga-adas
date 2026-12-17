@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #==============================================================================
-# eth_video_sender : PC -> FPGA(YT8521 PHY2) 千兆 UDP 视频推流器
+# eth_video_sender.py : 修复 MTU 超限的 PC 推流器
 #------------------------------------------------------------------------------
-# 帧格式: 每帧 = 1280x720 RGB565(小端) = 1,843,200 字节
-#   每 UDP 包 = [5A][5A][frame_id 高][frame_id 低] + 最多 1472 字节画面数据
-#   每帧拆 1253 个包, 默认 30fps 节流
-# 用法:
-#   python eth_video_sender.py                       # 彩条自检模式(测链路)
-#   python eth_video_sender.py --video xxx.mp4       # 推视频文件(循环)
-#   python eth_video_sender.py --screen 1            # 实时推电脑屏幕(1=主屏)
-#   python eth_video_sender.py --fps 25 --ip 192.168.0.2 --port 8080
-# 前置: PC 网卡静态 IP 192.168.0.3/24, 网线直连板子 FPGA 侧 RJ45
-# 依赖: pip install -i https://mirrors.aliyun.com/pypi/simple/ numpy opencv-python mss
+#  与原版 (.\dl\eth_video_sender.py) 唯一区别:
+#      PAYLOAD: 1472 -> 1468
+#  原因: 原版每包 = [5A][5A][fid_hi][fid_lo] + 1472B = UDP 载荷 1476B
+#        -> IP 包 1476+8+20 = 1504B > MTU 1500B -> 会被 IP 层分片,
+#        而 FPGA 的 UDP 层不做重组 -> 收不到视频。
+#        1472 - 4 = 1468 时: IP 包 = 1468+4+8+20 = 1500B, 正好不超 MTU。
+#  帧格式不变: 每包 [5A][5A][frame_id 高][frame_id 低] + 最多 1468B 画面数据
+#  新增(与 RK3568 eth_display.cpp 配套): 每帧载荷头 6 字节 = 帧首标记
+#      [A5][5A][fid_lo][fid_hi][C3][3C], 显示程序按它把读块流对齐到帧边界
+#  用法: 与原版一致
+#      python eth_video_sender.py                  # 彩条自检
+#      python eth_video_sender.py --video xxx.mp4  # 视频文件
+#      python eth_video_sender.py --screen 1       # 实时屏幕
 #==============================================================================
 import socket
 import time
@@ -28,7 +31,7 @@ except ImportError:
     HAS_MSS = False
 
 W, H = 1280, 720
-PAYLOAD = 1472          # UDP 载荷上限(4B 帧头 + 1472B 数据 <= 1500 MTU)
+PAYLOAD = 1468          # <== 唯一改动: 1472 -> 1468 (不超 MTU 1500)
 DEFAULT_IP = "192.168.0.2"
 DEFAULT_PORT = 8080
 
@@ -53,18 +56,28 @@ def test_pattern():
 
 
 def send_frame(sock, dest, payload, fid):
-    """一帧拆 1253 个 UDP 包发出"""
+    """一帧拆包发出
+    载荷头 6 字节写入帧首标记: [A5][5A][fid_lo][fid_hi][C3][3C]
+    (RK3568 显示程序靠它把读块流对齐到 FPGA 帧边界; 仅覆盖帧内前 3 个像素)
+    """
+    p = bytearray(payload)
+    p[0] = 0xA5
+    p[1] = 0x5A
+    p[2] = fid & 0xFF
+    p[3] = (fid >> 8) & 0xFF
+    p[4] = 0xC3
+    p[5] = 0x3C
     header = bytes([0x5A, 0x5A, (fid >> 8) & 0xFF, fid & 0xFF])
-    n = len(payload)
+    n = len(p)
     off = 0
     while off < n:
-        chunk = payload[off:off + PAYLOAD]
+        chunk = bytes(p[off:off + PAYLOAD])
         off += len(chunk)
         sock.sendto(header + chunk, dest)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="FPGA 以太网视频推流器")
+    ap = argparse.ArgumentParser(description="FPGA 以太网视频推流器 (MTU 修复版)")
     ap.add_argument("--video", default=None, help="视频文件路径, 缺省=彩条自检")
     ap.add_argument("--screen", type=int, default=None,
                     help="实时推电脑屏幕(1=主屏, 2/3=其他屏), 与 --video 互斥")
@@ -102,16 +115,18 @@ def main():
     loops = 0
     fps_cnt = 0
     fps_t0 = time.time()
-    print("== 以太网视频推流器 ==")
+    npkt = (W * H * 2 + PAYLOAD - 1) // PAYLOAD
+    print("== 以太网视频推流器 (MTU 修复版) ==")
     print("  目标: %s:%d | %dfps | 画面 %dx%d RGB565" % (args.ip, args.port, args.fps, W, H))
+    print("  每包载荷 %dB (IP包 %dB, 不超 MTU)" % (PAYLOAD, PAYLOAD + 4 + 8 + 20))
     print("  模式: %s" % ("屏幕推流(屏%d)" % args.screen if args.screen else ("视频:" + args.video if args.video else "彩条自检")))
-    print("  帧格式: [5A][5A][帧号高][帧号低] + 数据, 每帧 1253 包")
+    print("  帧格式: [5A][5A][帧号高][帧号低] + 数据, 每帧 %d 包" % npkt)
 
     try:
         while True:
             if args.screen is not None:
-                shot = sct.grab(monitor)               # BGRA
-                frame = np.asarray(shot)[:, :, :3]     # 去掉 alpha -> BGR
+                shot = sct.grab(monitor)
+                frame = np.asarray(shot)[:, :, :3]
                 frame = cv2.resize(frame, (W, H))
             elif args.video:
                 cap = cv2.VideoCapture(args.video)
@@ -163,4 +178,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
