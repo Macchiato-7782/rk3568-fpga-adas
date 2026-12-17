@@ -1,0 +1,24 @@
+[Unit]
+Description=ADAS Kiosk (Qt Wayland client on Weston)
+After=weston.service
+Requires=weston.service
+Conflicts=display-manager.service
+Before=display-manager.service
+
+[Service]
+Type=simple
+WorkingDirectory=/userdata/ADAS_sw_test
+Environment=XDG_RUNTIME_DIR=/run/weston-rt
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=QT_QPA_PLATFORM=wayland
+Environment=LD_LIBRARY_PATH=/userdata/ADAS_sw_test/lib
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do [ -S /run/weston-rt/wayland-0 ] && exit 0; sleep 0.1; done; echo no-wayland-socket; exit 1'
+ExecStart=/userdata/ADAS_sw_test/adas --src pcie
+Restart=always
+RestartSec=2
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

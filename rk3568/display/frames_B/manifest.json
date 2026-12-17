@@ -1,0 +1,59 @@
+[
+ {
+  "frame": "a.raw",
+  "hold_ms": 6000
+ },
+ {
+  "frames": [
+   "g_ab_00.raw",
+   "g_ab_01.raw",
+   "g_ab_02.raw",
+   "g_ab_03.raw",
+   "g_ab_04.raw",
+   "g_ab_05.raw",
+   "g_ab_06.raw",
+   "g_ab_07.raw",
+   "g_ab_08.raw",
+   "g_ab_09.raw"
+  ],
+  "fps": 12
+ },
+ {
+  "frame": "b.raw",
+  "hold_ms": 6000
+ },
+ {
+  "frames": [
+   "g_bc_00.raw",
+   "g_bc_01.raw",
+   "g_bc_02.raw",
+   "g_bc_03.raw",
+   "g_bc_04.raw",
+   "g_bc_05.raw",
+   "g_bc_06.raw",
+   "g_bc_07.raw",
+   "g_bc_08.raw",
+   "g_bc_09.raw"
+  ],
+  "fps": 12
+ },
+ {
+  "frame": "c.raw",
+  "hold_ms": 6000
+ },
+ {
+  "frames": [
+   "g_ca_00.raw",
+   "g_ca_01.raw",
+   "g_ca_02.raw",
+   "g_ca_03.raw",
+   "g_ca_04.raw",
+   "g_ca_05.raw",
+   "g_ca_06.raw",
+   "g_ca_07.raw",
+   "g_ca_08.raw",
+   "g_ca_09.raw"
+  ],
+  "fps": 12
+ }
+]

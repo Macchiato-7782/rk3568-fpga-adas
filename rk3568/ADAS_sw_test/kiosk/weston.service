@@ -1,0 +1,19 @@
+[Unit]
+Description=Weston (DRM/KMS compositor for ADAS kiosk)
+After=multi-user.target
+Conflicts=display-manager.service
+Before=display-manager.service
+
+[Service]
+Type=simple
+Environment=XDG_RUNTIME_DIR=/run/weston-rt
+ExecStartPre=/bin/mkdir -p /run/weston-rt
+ExecStartPre=/bin/chmod 700 /run/weston-rt
+ExecStartPre=/bin/rm -f /run/weston-rt/wayland-*
+ExecStart=/usr/bin/weston --config=/etc/xdg/weston/weston.ini --backend=drm-backend.so --tty=1
+Restart=always
+RestartSec=2
+User=root
+
+[Install]
+WantedBy=multi-user.target

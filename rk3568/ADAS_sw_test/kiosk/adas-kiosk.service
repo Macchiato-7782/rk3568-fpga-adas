@@ -1,0 +1,23 @@
+[Unit]
+Description=ADAS Kiosk (eglfs + Mali GPU, 全屏总控 UI)
+After=multi-user.target
+Conflicts=display-manager.service
+Before=display-manager.service
+
+[Service]
+Type=simple
+WorkingDirectory=/userdata/ADAS_sw_test
+# --- GPU(eglfs) 运行参数 ---
+Environment=QT_QPA_PLATFORM=eglfs
+Environment=QT_QPA_EGLFS_INTEGRATION=eglfs_kms
+Environment=QT_QPA_EGLFS_HIDECURSOR=1
+# 若不想用 GPU 版, 改成: ExecStart=/userdata/ADAS_sw_test/adas --src pcie
+ExecStart=/userdata/ADAS_sw_test/adas_gl --src pcie
+Restart=always
+RestartSec=2
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,193 @@
+{
+  "ipm_distributed_sdpram_v1_2.v": [
+    "da872bfa259e726ac346b161a53245db65dda7102894a70fa0502a99d91108f9",
+    "da872bfa259e726ac346b161a53245db65dda7102894a70fa0502a99d91108f9",
+    []
+  ],
+  "ips2l_pcie_dma.v": [
+    "3f97aca2f4bcbff4e0a8c84e7ab99cfec3316b4258b89e28e0463ce4b45682cd",
+    "429dc0a829cbcc0ff6f9fa53424c80ccdd00e3c6ed70b4cc7f2f1a8e7e772ab8",
+    [
+      [
+        49,
+        50,
+        [
+          "output  wire                        o_cross_4kb_boundary    ,",
+          "output  wire    [13:0]              o_win_chunks            ,",
+          "output  wire    [27:0]              o_win_base              ,",
+          "output  wire    [2:0]               o_enh_en                ,",
+          "output  wire    [2:0]               o_enh_we                ,",
+          "output  wire    [1:0]               o_enh_wc                ,",
+          "output  wire    [7:0]               o_enh_wa                ,",
+          "output  wire    [7:0]               o_enh_wd                ,",
+          "output                            o_dma_write_data_req        ,",
+          "output        [ADDR_WIDTH-1:0]    o_dma_write_addr            ,",
+          "input         [127:0]             i_dma_write_data            ,",
+          "input                             i_dma_read_data_req        ,",
+          "input         [ADDR_WIDTH-1:0]    i_dma_read_addr            ,",
+          "output        [127:0]             o_dma_read_data"
+        ]
+      ],
+      [
+        122,
+        125,
+        [
+          ".i_bar2_rd_clk_en           (i_dma_read_data_req        ),",
+          ".i_bar2_rd_addr             (i_dma_read_addr            ),",
+          ".o_bar2_rd_data             (o_dma_read_data            ),"
+        ]
+      ],
+      [
+        180,
+        180,
+        [
+          "bar1_win_regs u_bar1_win_regs (",
+          ".clk                        (clk                        ),",
+          ".rst_n                      (rst_n                      ),",
+          ".i_wr_en                    (bar1_wr_en                 ),",
+          ".i_wr_addr                  (bar1_wr_addr               ),",
+          ".i_wr_data                  (bar1_wr_data               ),",
+          ".i_wr_byte_en               (bar1_wr_byte_en            ),",
+          ".o_win_chunks               (o_win_chunks               ),",
+          ".o_win_base                 (o_win_base                 )",
+          ");",
+          "bar1_enh_regs u_bar1_enh_regs (",
+          ".clk                        (clk                        ),",
+          ".rst_n                      (rst_n                      ),",
+          ".i_wr_en                    (bar1_wr_en                 ),",
+          ".i_wr_addr                  (bar1_wr_addr               ),",
+          ".i_wr_data                  (bar1_wr_data               ),",
+          ".i_wr_byte_en               (bar1_wr_byte_en            ),",
+          ".o_en                       (o_enh_en                   ),",
+          ".o_we                       (o_enh_we                   ),",
+          ".o_wc                       (o_enh_wc                   ),",
+          ".o_wa                       (o_enh_wa                   ),",
+          ".o_wd                       (o_enh_wd                   )",
+          ");"
+        ]
+      ],
+      [
+        221,
+        224,
+        [
+          ".o_bar2_rd_clk_en           (o_dma_write_data_req       ),",
+          ".o_bar2_rd_addr             (o_dma_write_addr           ),",
+          ".i_bar2_rd_data             (i_dma_write_data           ),"
+        ]
+      ]
+    ]
+  ],
+  "ips2l_pcie_dma_controller.v": [
+    "098f3c50093d30683423bdb609bcf3cdc0894dbdaecbe6ca7d7c919cc3ce3352",
+    "098f3c50093d30683423bdb609bcf3cdc0894dbdaecbe6ca7d7c919cc3ce3352",
+    []
+  ],
+  "ips2l_pcie_dma_cpld_tx_ctrl.v": [
+    "fd7a78bda8b4ff26baefd58358a0baa8e00f0b651d585083fb347ebe5a1c35e8",
+    "fd7a78bda8b4ff26baefd58358a0baa8e00f0b651d585083fb347ebe5a1c35e8",
+    []
+  ],
+  "ips2l_pcie_dma_mrd_tx_ctrl.v": [
+    "be6199f50dba235f9a12dfcb4dbbb531ad71450515e897a541c37ac0a450f0ae",
+    "be6199f50dba235f9a12dfcb4dbbb531ad71450515e897a541c37ac0a450f0ae",
+    []
+  ],
+  "ips2l_pcie_dma_mwr_tx_ctrl.v": [
+    "d4dca96bb195957d6250cee159cad27bcbc5bcf214c03523ce5b9de8c9d704b2",
+    "d4dca96bb195957d6250cee159cad27bcbc5bcf214c03523ce5b9de8c9d704b2",
+    []
+  ],
+  "ips2l_pcie_dma_rd_ctrl.v": [
+    "92f8ae558d71f1b6b06e97dc2755e4c3f5c30187fd5d1f71074e161bf661ce92",
+    "92f8ae558d71f1b6b06e97dc2755e4c3f5c30187fd5d1f71074e161bf661ce92",
+    []
+  ],
+  "ips2l_pcie_dma_rx_cpld_wr_ctrl.v": [
+    "c61f1216a59f064584e79bf0ac7648e95a37bb54988ac1f947f70e7b2ddd2f19",
+    "c61f1216a59f064584e79bf0ac7648e95a37bb54988ac1f947f70e7b2ddd2f19",
+    []
+  ],
+  "ips2l_pcie_dma_rx_mwr_wr_ctrl.v": [
+    "e7012aa2c2565d116eac7807c198e35ca94a5dc68e06ce9bea31e0c457e0aada",
+    "e7012aa2c2565d116eac7807c198e35ca94a5dc68e06ce9bea31e0c457e0aada",
+    []
+  ],
+  "ips2l_pcie_dma_rx_top.v": [
+    "6de2ec342acb7377502665c4dfbbfad8cacd5f0fd58f03b0c9d3d3d66bed5f2e",
+    "687396f600d9bdf2b3aa2ae350c64739bc3325893be4fcc7b8cab2c2efaf83b5",
+    [
+      [
+        176,
+        177,
+        [
+          "if(bar_hit == 2'b01 && (DEVICE_TYPE == 3'b000 || DEVICE_TYPE == 3'b001))"
+        ]
+      ]
+    ]
+  ],
+  "ips2l_pcie_dma_tlp_rcv.v": [
+    "481c1d6107c402b3e73d852c7597439de0b7bae0a1f7dffd5224d32300004021",
+    "481c1d6107c402b3e73d852c7597439de0b7bae0a1f7dffd5224d32300004021",
+    []
+  ],
+  "ips2l_pcie_dma_tlp_tx_mux.v": [
+    "44b98877f02379cb787b064ddcdc40b802cbb95d7632bdb4a00169cf2ad4726e",
+    "44b98877f02379cb787b064ddcdc40b802cbb95d7632bdb4a00169cf2ad4726e",
+    []
+  ],
+  "ips2l_pcie_dma_tx_cpld_rd_ctrl.v": [
+    "1b303f93ecaea5bd78af44ffe1d5bfeca80463010cc1f0cc345d13c106a606c3",
+    "1b303f93ecaea5bd78af44ffe1d5bfeca80463010cc1f0cc345d13c106a606c3",
+    []
+  ],
+  "ips2l_pcie_dma_tx_mwr_rd_ctrl.v": [
+    "494eb092263fbf6d24806b6081e854f793a48464b46862a33c8701d36658135f",
+    "494eb092263fbf6d24806b6081e854f793a48464b46862a33c8701d36658135f",
+    []
+  ],
+  "ips2l_pcie_dma_tx_top.v": [
+    "9b299f8225362f2f22d05bfaa938446abb0e8ef651a0cbccf11498cce775bf72",
+    "9b299f8225362f2f22d05bfaa938446abb0e8ef651a0cbccf11498cce775bf72",
+    []
+  ],
+  "ips2l_pcie_dma_wr_ctrl.v": [
+    "64866c3f1a03e8de818551fbb158981d6c6864e3528af581eb59b10f03d1071e",
+    "64866c3f1a03e8de818551fbb158981d6c6864e3528af581eb59b10f03d1071e",
+    []
+  ],
+  "pgs_pciex4_prefetch_fifo_v1_2.v": [
+    "606175dd34f3e459ac70e16df7de6cf1a0a8717511ab4456ebb074eed6f7c8cc",
+    "606175dd34f3e459ac70e16df7de6cf1a0a8717511ab4456ebb074eed6f7c8cc",
+    []
+  ],
+  "fifo/ipm_distributed_sdpram_v1_2_distributed_fifo.v": [
+    "c35bd30afde5afd56f6b37bb8eddecb108abdbc879961bf08864b451b81c0aad",
+    "c35bd30afde5afd56f6b37bb8eddecb108abdbc879961bf08864b451b81c0aad",
+    []
+  ],
+  "fifo/pgs_pciex4_fifo_ctrl.v": [
+    "c461193b3e78fc2bb7e1a199118bd7d196933db3cdba45b26a7dc008f224347e",
+    "c461193b3e78fc2bb7e1a199118bd7d196933db3cdba45b26a7dc008f224347e",
+    []
+  ],
+  "fifo/pgs_pciex4_fifo_v1_2.v": [
+    "df454d84b830be68ac6844de14e9449f12a7825a1506fc0185ed320377e13fb8",
+    "df454d84b830be68ac6844de14e9449f12a7825a1506fc0185ed320377e13fb8",
+    []
+  ],
+  "ips2l_pcie_dma_ram/ips2l_pcie_dma_ram.v": [
+    "c2a97b9e84be744183c2ef276a15e69c495a3b1419e3321f2b0c119290dc10fb",
+    "c2a97b9e84be744183c2ef276a15e69c495a3b1419e3321f2b0c119290dc10fb",
+    []
+  ],
+  "ips2l_pcie_dma_ram/rtl/ipm2l_sdpram_v1_1_ips2l_pcie_dma_ram.v": [
+    "912c96153e560bb85093c8241711a16903dc2a7b73601551bdb33ce62f2fc9ab",
+    "912c96153e560bb85093c8241711a16903dc2a7b73601551bdb33ce62f2fc9ab",
+    []
+  ],
+  "ips2l_pcie_dma_ram/rtl/ips2l_pcie_dma_ram_init_param.v": [
+    "7e9e245c65f5c3f7b6eaad73500e0e05321179699743b9e5e8949e1705bb698f",
+    "7e9e245c65f5c3f7b6eaad73500e0e05321179699743b9e5e8949e1705bb698f",
+    []
+  ]
+}

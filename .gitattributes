@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.rknn binary
+*.raw binary
+*.pt binary
+*.sbit binary
+*.onnx binary
+*.data binary
+*.wav binary
+*.jpg binary
+*.png binary
+training/signs/ultralytics_yolo11/** linguist-vendored
+mcu/keil/FreeRTOS/** linguist-vendored

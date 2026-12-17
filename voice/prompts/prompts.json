@@ -1,0 +1,930 @@
+{
+ "WK_ACK": {
+  "file": "WK_ACK.wav",
+  "text": "我在"
+ },
+ "CHAT_HELLO": {
+  "file": "CHAT_HELLO.wav",
+  "text": "你好，我是小紫"
+ },
+ "CHAT_NAME": {
+  "file": "CHAT_NAME.wav",
+  "text": "我是紫光号的车机，你可以叫我小紫"
+ },
+ "CHAT_INTRO": {
+  "file": "CHAT_INTRO.wav",
+  "text": "我能播报预警、查询车况、控制演示"
+ },
+ "CHAT_BYE": {
+  "file": "CHAT_BYE.wav",
+  "text": "再见，一路平安"
+ },
+ "TIMEOUT": {
+  "file": "TIMEOUT.wav",
+  "text": "我没听清，请再说一次"
+ },
+ "BOOT": {
+  "file": "BOOT.wav",
+  "text": "语音预警系统已启动"
+ },
+ "BOOT_READY": {
+  "file": "BOOT_READY.wav",
+  "text": "系统正常，语音播报就绪"
+ },
+ "VIEW_M1": {
+  "file": "VIEW_M1.wav",
+  "text": "四路采集与图像处理"
+ },
+ "VIEW_M2": {
+  "file": "VIEW_M2.wav",
+  "text": "静态演示"
+ },
+ "VIEW_M3": {
+  "file": "VIEW_M3.wav",
+  "text": "小车动态演示"
+ },
+ "TUNNEL_IN": {
+  "file": "TUNNEL_IN.wav",
+  "text": "正在进入隧道，光线增强已启用"
+ },
+ "TUNNEL_OUT": {
+  "file": "TUNNEL_OUT.wav",
+  "text": "正在驶离隧道"
+ },
+ "NIGHT": {
+  "file": "NIGHT.wav",
+  "text": "夜间，光线增强已启用"
+ },
+ "FOG": {
+  "file": "FOG.wav",
+  "text": "视野不佳，视觉增强已启用"
+ },
+ "TL_RED": {
+  "file": "TL_RED.wav",
+  "text": "前方红灯"
+ },
+ "TL_GREEN": {
+  "file": "TL_GREEN.wav",
+  "text": "前方绿灯"
+ },
+ "RED_RUN": {
+  "file": "RED_RUN.wav",
+  "text": "前方红灯，请立即停车"
+ },
+ "LIMIT_20": {
+  "file": "LIMIT_20.wav",
+  "text": "前方限速20"
+ },
+ "QA_LIMIT_20": {
+  "file": "QA_LIMIT_20.wav",
+  "text": "当前限速20"
+ },
+ "LIMIT_30": {
+  "file": "LIMIT_30.wav",
+  "text": "前方限速30"
+ },
+ "QA_LIMIT_30": {
+  "file": "QA_LIMIT_30.wav",
+  "text": "当前限速30"
+ },
+ "LIMIT_40": {
+  "file": "LIMIT_40.wav",
+  "text": "前方限速40"
+ },
+ "QA_LIMIT_40": {
+  "file": "QA_LIMIT_40.wav",
+  "text": "当前限速40"
+ },
+ "LIMIT_50": {
+  "file": "LIMIT_50.wav",
+  "text": "前方限速50"
+ },
+ "QA_LIMIT_50": {
+  "file": "QA_LIMIT_50.wav",
+  "text": "当前限速50"
+ },
+ "LIMIT_60": {
+  "file": "LIMIT_60.wav",
+  "text": "前方限速60"
+ },
+ "QA_LIMIT_60": {
+  "file": "QA_LIMIT_60.wav",
+  "text": "当前限速60"
+ },
+ "LIMIT_70": {
+  "file": "LIMIT_70.wav",
+  "text": "前方限速70"
+ },
+ "QA_LIMIT_70": {
+  "file": "QA_LIMIT_70.wav",
+  "text": "当前限速70"
+ },
+ "LIMIT_80": {
+  "file": "LIMIT_80.wav",
+  "text": "前方限速80"
+ },
+ "QA_LIMIT_80": {
+  "file": "QA_LIMIT_80.wav",
+  "text": "当前限速80"
+ },
+ "LIMIT_90": {
+  "file": "LIMIT_90.wav",
+  "text": "前方限速90"
+ },
+ "QA_LIMIT_90": {
+  "file": "QA_LIMIT_90.wav",
+  "text": "当前限速90"
+ },
+ "LIMIT_100": {
+  "file": "LIMIT_100.wav",
+  "text": "前方限速100"
+ },
+ "QA_LIMIT_100": {
+  "file": "QA_LIMIT_100.wav",
+  "text": "当前限速100"
+ },
+ "LIMIT_110": {
+  "file": "LIMIT_110.wav",
+  "text": "前方限速110"
+ },
+ "QA_LIMIT_110": {
+  "file": "QA_LIMIT_110.wav",
+  "text": "当前限速110"
+ },
+ "LIMIT_120": {
+  "file": "LIMIT_120.wav",
+  "text": "前方限速120"
+ },
+ "QA_LIMIT_120": {
+  "file": "QA_LIMIT_120.wav",
+  "text": "当前限速120"
+ },
+ "ZEBRA": {
+  "file": "ZEBRA.wav",
+  "text": "前方斑马线，请慢行"
+ },
+ "STOP_SIGN": {
+  "file": "STOP_SIGN.wav",
+  "text": "前方停车标志，请慢行"
+ },
+ "PED_C": {
+  "file": "PED_C.wav",
+  "text": "前方行人危险"
+ },
+ "PED_L": {
+  "file": "PED_L.wav",
+  "text": "左前方行人危险"
+ },
+ "PED_R": {
+  "file": "PED_R.wav",
+  "text": "右前方行人危险"
+ },
+ "FCW_URGENT": {
+  "file": "FCW_URGENT.wav",
+  "text": "前车危险"
+ },
+ "CAR_NEAR_C": {
+  "file": "CAR_NEAR_C.wav",
+  "text": "前方车辆过近，请保持车距"
+ },
+ "CAR_NEAR_L": {
+  "file": "CAR_NEAR_L.wav",
+  "text": "左前方车辆过近，请保持车距"
+ },
+ "CAR_NEAR_R": {
+  "file": "CAR_NEAR_R.wav",
+  "text": "右前方车辆过近，请保持车距"
+ },
+ "SIDE_L": {
+  "file": "SIDE_L.wav",
+  "text": "左侧有车，禁止变道"
+ },
+ "SIDE_R": {
+  "file": "SIDE_R.wav",
+  "text": "右侧有车，禁止变道"
+ },
+ "OBS_C": {
+  "file": "OBS_C.wav",
+  "text": "前方障碍物，请注意"
+ },
+ "OBS_L": {
+  "file": "OBS_L.wav",
+  "text": "左前方障碍物，请注意"
+ },
+ "OBS_R": {
+  "file": "OBS_R.wav",
+  "text": "右前方障碍物，请注意"
+ },
+ "SOLID": {
+  "file": "SOLID.wav",
+  "text": "实线变道危险，请保持车道"
+ },
+ "LANE_L": {
+  "file": "LANE_L.wav",
+  "text": "正在向左变道"
+ },
+ "LANE_R": {
+  "file": "LANE_R.wav",
+  "text": "正在向右变道"
+ },
+ "SPEED_1": {
+  "file": "SPEED_1.wav",
+  "text": "当前时速1"
+ },
+ "SPEED_2": {
+  "file": "SPEED_2.wav",
+  "text": "当前时速2"
+ },
+ "SPEED_3": {
+  "file": "SPEED_3.wav",
+  "text": "当前时速3"
+ },
+ "SPEED_4": {
+  "file": "SPEED_4.wav",
+  "text": "当前时速4"
+ },
+ "SPEED_5": {
+  "file": "SPEED_5.wav",
+  "text": "当前时速5"
+ },
+ "SPEED_6": {
+  "file": "SPEED_6.wav",
+  "text": "当前时速6"
+ },
+ "SPEED_7": {
+  "file": "SPEED_7.wav",
+  "text": "当前时速7"
+ },
+ "SPEED_8": {
+  "file": "SPEED_8.wav",
+  "text": "当前时速8"
+ },
+ "SPEED_9": {
+  "file": "SPEED_9.wav",
+  "text": "当前时速9"
+ },
+ "SPEED_10": {
+  "file": "SPEED_10.wav",
+  "text": "当前时速10"
+ },
+ "SPEED_11": {
+  "file": "SPEED_11.wav",
+  "text": "当前时速11"
+ },
+ "SPEED_12": {
+  "file": "SPEED_12.wav",
+  "text": "当前时速12"
+ },
+ "SPEED_13": {
+  "file": "SPEED_13.wav",
+  "text": "当前时速13"
+ },
+ "SPEED_14": {
+  "file": "SPEED_14.wav",
+  "text": "当前时速14"
+ },
+ "SPEED_15": {
+  "file": "SPEED_15.wav",
+  "text": "当前时速15"
+ },
+ "SPEED_16": {
+  "file": "SPEED_16.wav",
+  "text": "当前时速16"
+ },
+ "SPEED_17": {
+  "file": "SPEED_17.wav",
+  "text": "当前时速17"
+ },
+ "SPEED_18": {
+  "file": "SPEED_18.wav",
+  "text": "当前时速18"
+ },
+ "SPEED_19": {
+  "file": "SPEED_19.wav",
+  "text": "当前时速19"
+ },
+ "SPEED_20": {
+  "file": "SPEED_20.wav",
+  "text": "当前时速20"
+ },
+ "SPEED_21": {
+  "file": "SPEED_21.wav",
+  "text": "当前时速21"
+ },
+ "SPEED_22": {
+  "file": "SPEED_22.wav",
+  "text": "当前时速22"
+ },
+ "SPEED_23": {
+  "file": "SPEED_23.wav",
+  "text": "当前时速23"
+ },
+ "SPEED_24": {
+  "file": "SPEED_24.wav",
+  "text": "当前时速24"
+ },
+ "SPEED_25": {
+  "file": "SPEED_25.wav",
+  "text": "当前时速25"
+ },
+ "SPEED_26": {
+  "file": "SPEED_26.wav",
+  "text": "当前时速26"
+ },
+ "SPEED_27": {
+  "file": "SPEED_27.wav",
+  "text": "当前时速27"
+ },
+ "SPEED_28": {
+  "file": "SPEED_28.wav",
+  "text": "当前时速28"
+ },
+ "SPEED_29": {
+  "file": "SPEED_29.wav",
+  "text": "当前时速29"
+ },
+ "SPEED_30": {
+  "file": "SPEED_30.wav",
+  "text": "当前时速30"
+ },
+ "SPEED_31": {
+  "file": "SPEED_31.wav",
+  "text": "当前时速31"
+ },
+ "SPEED_32": {
+  "file": "SPEED_32.wav",
+  "text": "当前时速32"
+ },
+ "SPEED_33": {
+  "file": "SPEED_33.wav",
+  "text": "当前时速33"
+ },
+ "SPEED_34": {
+  "file": "SPEED_34.wav",
+  "text": "当前时速34"
+ },
+ "SPEED_35": {
+  "file": "SPEED_35.wav",
+  "text": "当前时速35"
+ },
+ "SPEED_36": {
+  "file": "SPEED_36.wav",
+  "text": "当前时速36"
+ },
+ "SPEED_37": {
+  "file": "SPEED_37.wav",
+  "text": "当前时速37"
+ },
+ "SPEED_38": {
+  "file": "SPEED_38.wav",
+  "text": "当前时速38"
+ },
+ "SPEED_39": {
+  "file": "SPEED_39.wav",
+  "text": "当前时速39"
+ },
+ "SPEED_40": {
+  "file": "SPEED_40.wav",
+  "text": "当前时速40"
+ },
+ "SPEED_41": {
+  "file": "SPEED_41.wav",
+  "text": "当前时速41"
+ },
+ "SPEED_42": {
+  "file": "SPEED_42.wav",
+  "text": "当前时速42"
+ },
+ "SPEED_43": {
+  "file": "SPEED_43.wav",
+  "text": "当前时速43"
+ },
+ "SPEED_44": {
+  "file": "SPEED_44.wav",
+  "text": "当前时速44"
+ },
+ "SPEED_45": {
+  "file": "SPEED_45.wav",
+  "text": "当前时速45"
+ },
+ "SPEED_46": {
+  "file": "SPEED_46.wav",
+  "text": "当前时速46"
+ },
+ "SPEED_47": {
+  "file": "SPEED_47.wav",
+  "text": "当前时速47"
+ },
+ "SPEED_48": {
+  "file": "SPEED_48.wav",
+  "text": "当前时速48"
+ },
+ "SPEED_49": {
+  "file": "SPEED_49.wav",
+  "text": "当前时速49"
+ },
+ "SPEED_50": {
+  "file": "SPEED_50.wav",
+  "text": "当前时速50"
+ },
+ "SPEED_51": {
+  "file": "SPEED_51.wav",
+  "text": "当前时速51"
+ },
+ "SPEED_52": {
+  "file": "SPEED_52.wav",
+  "text": "当前时速52"
+ },
+ "SPEED_53": {
+  "file": "SPEED_53.wav",
+  "text": "当前时速53"
+ },
+ "SPEED_54": {
+  "file": "SPEED_54.wav",
+  "text": "当前时速54"
+ },
+ "SPEED_55": {
+  "file": "SPEED_55.wav",
+  "text": "当前时速55"
+ },
+ "SPEED_56": {
+  "file": "SPEED_56.wav",
+  "text": "当前时速56"
+ },
+ "SPEED_57": {
+  "file": "SPEED_57.wav",
+  "text": "当前时速57"
+ },
+ "SPEED_58": {
+  "file": "SPEED_58.wav",
+  "text": "当前时速58"
+ },
+ "SPEED_59": {
+  "file": "SPEED_59.wav",
+  "text": "当前时速59"
+ },
+ "SPEED_60": {
+  "file": "SPEED_60.wav",
+  "text": "当前时速60"
+ },
+ "SPEED_61": {
+  "file": "SPEED_61.wav",
+  "text": "当前时速61"
+ },
+ "SPEED_62": {
+  "file": "SPEED_62.wav",
+  "text": "当前时速62"
+ },
+ "SPEED_63": {
+  "file": "SPEED_63.wav",
+  "text": "当前时速63"
+ },
+ "SPEED_64": {
+  "file": "SPEED_64.wav",
+  "text": "当前时速64"
+ },
+ "SPEED_65": {
+  "file": "SPEED_65.wav",
+  "text": "当前时速65"
+ },
+ "SPEED_66": {
+  "file": "SPEED_66.wav",
+  "text": "当前时速66"
+ },
+ "SPEED_67": {
+  "file": "SPEED_67.wav",
+  "text": "当前时速67"
+ },
+ "SPEED_68": {
+  "file": "SPEED_68.wav",
+  "text": "当前时速68"
+ },
+ "SPEED_69": {
+  "file": "SPEED_69.wav",
+  "text": "当前时速69"
+ },
+ "SPEED_70": {
+  "file": "SPEED_70.wav",
+  "text": "当前时速70"
+ },
+ "SPEED_71": {
+  "file": "SPEED_71.wav",
+  "text": "当前时速71"
+ },
+ "SPEED_72": {
+  "file": "SPEED_72.wav",
+  "text": "当前时速72"
+ },
+ "SPEED_73": {
+  "file": "SPEED_73.wav",
+  "text": "当前时速73"
+ },
+ "SPEED_74": {
+  "file": "SPEED_74.wav",
+  "text": "当前时速74"
+ },
+ "SPEED_75": {
+  "file": "SPEED_75.wav",
+  "text": "当前时速75"
+ },
+ "SPEED_76": {
+  "file": "SPEED_76.wav",
+  "text": "当前时速76"
+ },
+ "SPEED_77": {
+  "file": "SPEED_77.wav",
+  "text": "当前时速77"
+ },
+ "SPEED_78": {
+  "file": "SPEED_78.wav",
+  "text": "当前时速78"
+ },
+ "SPEED_79": {
+  "file": "SPEED_79.wav",
+  "text": "当前时速79"
+ },
+ "SPEED_80": {
+  "file": "SPEED_80.wav",
+  "text": "当前时速80"
+ },
+ "SPEED_81": {
+  "file": "SPEED_81.wav",
+  "text": "当前时速81"
+ },
+ "SPEED_82": {
+  "file": "SPEED_82.wav",
+  "text": "当前时速82"
+ },
+ "SPEED_83": {
+  "file": "SPEED_83.wav",
+  "text": "当前时速83"
+ },
+ "SPEED_84": {
+  "file": "SPEED_84.wav",
+  "text": "当前时速84"
+ },
+ "SPEED_85": {
+  "file": "SPEED_85.wav",
+  "text": "当前时速85"
+ },
+ "SPEED_86": {
+  "file": "SPEED_86.wav",
+  "text": "当前时速86"
+ },
+ "SPEED_87": {
+  "file": "SPEED_87.wav",
+  "text": "当前时速87"
+ },
+ "SPEED_88": {
+  "file": "SPEED_88.wav",
+  "text": "当前时速88"
+ },
+ "SPEED_89": {
+  "file": "SPEED_89.wav",
+  "text": "当前时速89"
+ },
+ "SPEED_90": {
+  "file": "SPEED_90.wav",
+  "text": "当前时速90"
+ },
+ "SPEED_91": {
+  "file": "SPEED_91.wav",
+  "text": "当前时速91"
+ },
+ "SPEED_92": {
+  "file": "SPEED_92.wav",
+  "text": "当前时速92"
+ },
+ "SPEED_93": {
+  "file": "SPEED_93.wav",
+  "text": "当前时速93"
+ },
+ "SPEED_94": {
+  "file": "SPEED_94.wav",
+  "text": "当前时速94"
+ },
+ "SPEED_95": {
+  "file": "SPEED_95.wav",
+  "text": "当前时速95"
+ },
+ "SPEED_96": {
+  "file": "SPEED_96.wav",
+  "text": "当前时速96"
+ },
+ "SPEED_97": {
+  "file": "SPEED_97.wav",
+  "text": "当前时速97"
+ },
+ "SPEED_98": {
+  "file": "SPEED_98.wav",
+  "text": "当前时速98"
+ },
+ "SPEED_99": {
+  "file": "SPEED_99.wav",
+  "text": "当前时速99"
+ },
+ "SPEED_100": {
+  "file": "SPEED_100.wav",
+  "text": "当前时速100"
+ },
+ "SPEED_101": {
+  "file": "SPEED_101.wav",
+  "text": "当前时速101"
+ },
+ "SPEED_102": {
+  "file": "SPEED_102.wav",
+  "text": "当前时速102"
+ },
+ "SPEED_103": {
+  "file": "SPEED_103.wav",
+  "text": "当前时速103"
+ },
+ "SPEED_104": {
+  "file": "SPEED_104.wav",
+  "text": "当前时速104"
+ },
+ "SPEED_105": {
+  "file": "SPEED_105.wav",
+  "text": "当前时速105"
+ },
+ "SPEED_106": {
+  "file": "SPEED_106.wav",
+  "text": "当前时速106"
+ },
+ "SPEED_107": {
+  "file": "SPEED_107.wav",
+  "text": "当前时速107"
+ },
+ "SPEED_108": {
+  "file": "SPEED_108.wav",
+  "text": "当前时速108"
+ },
+ "SPEED_109": {
+  "file": "SPEED_109.wav",
+  "text": "当前时速109"
+ },
+ "SPEED_110": {
+  "file": "SPEED_110.wav",
+  "text": "当前时速110"
+ },
+ "SPEED_111": {
+  "file": "SPEED_111.wav",
+  "text": "当前时速111"
+ },
+ "SPEED_112": {
+  "file": "SPEED_112.wav",
+  "text": "当前时速112"
+ },
+ "SPEED_113": {
+  "file": "SPEED_113.wav",
+  "text": "当前时速113"
+ },
+ "SPEED_114": {
+  "file": "SPEED_114.wav",
+  "text": "当前时速114"
+ },
+ "SPEED_115": {
+  "file": "SPEED_115.wav",
+  "text": "当前时速115"
+ },
+ "SPEED_116": {
+  "file": "SPEED_116.wav",
+  "text": "当前时速116"
+ },
+ "SPEED_117": {
+  "file": "SPEED_117.wav",
+  "text": "当前时速117"
+ },
+ "SPEED_118": {
+  "file": "SPEED_118.wav",
+  "text": "当前时速118"
+ },
+ "SPEED_119": {
+  "file": "SPEED_119.wav",
+  "text": "当前时速119"
+ },
+ "SPEED_120": {
+  "file": "SPEED_120.wav",
+  "text": "当前时速120"
+ },
+ "SPEED_121": {
+  "file": "SPEED_121.wav",
+  "text": "当前时速121"
+ },
+ "SPEED_122": {
+  "file": "SPEED_122.wav",
+  "text": "当前时速122"
+ },
+ "SPEED_123": {
+  "file": "SPEED_123.wav",
+  "text": "当前时速123"
+ },
+ "SPEED_124": {
+  "file": "SPEED_124.wav",
+  "text": "当前时速124"
+ },
+ "SPEED_125": {
+  "file": "SPEED_125.wav",
+  "text": "当前时速125"
+ },
+ "SPEED_126": {
+  "file": "SPEED_126.wav",
+  "text": "当前时速126"
+ },
+ "SPEED_127": {
+  "file": "SPEED_127.wav",
+  "text": "当前时速127"
+ },
+ "SPEED_128": {
+  "file": "SPEED_128.wav",
+  "text": "当前时速128"
+ },
+ "SPEED_129": {
+  "file": "SPEED_129.wav",
+  "text": "当前时速129"
+ },
+ "SPEED_130": {
+  "file": "SPEED_130.wav",
+  "text": "当前时速130"
+ },
+ "SPEED_131": {
+  "file": "SPEED_131.wav",
+  "text": "当前时速131"
+ },
+ "SPEED_132": {
+  "file": "SPEED_132.wav",
+  "text": "当前时速132"
+ },
+ "SPEED_133": {
+  "file": "SPEED_133.wav",
+  "text": "当前时速133"
+ },
+ "SPEED_134": {
+  "file": "SPEED_134.wav",
+  "text": "当前时速134"
+ },
+ "SPEED_135": {
+  "file": "SPEED_135.wav",
+  "text": "当前时速135"
+ },
+ "SPEED_136": {
+  "file": "SPEED_136.wav",
+  "text": "当前时速136"
+ },
+ "SPEED_137": {
+  "file": "SPEED_137.wav",
+  "text": "当前时速137"
+ },
+ "SPEED_138": {
+  "file": "SPEED_138.wav",
+  "text": "当前时速138"
+ },
+ "SPEED_139": {
+  "file": "SPEED_139.wav",
+  "text": "当前时速139"
+ },
+ "SPEED_140": {
+  "file": "SPEED_140.wav",
+  "text": "当前时速140"
+ },
+ "SPEED_141": {
+  "file": "SPEED_141.wav",
+  "text": "当前时速141"
+ },
+ "SPEED_142": {
+  "file": "SPEED_142.wav",
+  "text": "当前时速142"
+ },
+ "SPEED_143": {
+  "file": "SPEED_143.wav",
+  "text": "当前时速143"
+ },
+ "SPEED_144": {
+  "file": "SPEED_144.wav",
+  "text": "当前时速144"
+ },
+ "SPEED_145": {
+  "file": "SPEED_145.wav",
+  "text": "当前时速145"
+ },
+ "SPEED_146": {
+  "file": "SPEED_146.wav",
+  "text": "当前时速146"
+ },
+ "SPEED_147": {
+  "file": "SPEED_147.wav",
+  "text": "当前时速147"
+ },
+ "SPEED_148": {
+  "file": "SPEED_148.wav",
+  "text": "当前时速148"
+ },
+ "SPEED_149": {
+  "file": "SPEED_149.wav",
+  "text": "当前时速149"
+ },
+ "SPEED_150": {
+  "file": "SPEED_150.wav",
+  "text": "当前时速150"
+ },
+ "OVER": {
+  "file": "OVER.wav",
+  "text": "您已超速，请减速"
+ },
+ "QA_TL_RED": {
+  "file": "QA_TL_RED.wav",
+  "text": "现在红灯"
+ },
+ "QA_TL_GREEN": {
+  "file": "QA_TL_GREEN.wav",
+  "text": "现在绿灯"
+ },
+ "QA_TL_UNKNOWN": {
+  "file": "QA_TL_UNKNOWN.wav",
+  "text": "现在看不清信号灯"
+ },
+ "QA_LANE_1": {
+  "file": "QA_LANE_1.wav",
+  "text": "现在在左侧车道"
+ },
+ "QA_LANE_2": {
+  "file": "QA_LANE_2.wav",
+  "text": "现在在中间车道"
+ },
+ "QA_LANE_3": {
+  "file": "QA_LANE_3.wav",
+  "text": "现在在右侧车道"
+ },
+ "QA_NO_ALARM": {
+  "file": "QA_NO_ALARM.wav",
+  "text": "目前没有报警"
+ },
+ "QA_SAFE": {
+  "file": "QA_SAFE.wav",
+  "text": "目前路况安全，请保持注意力"
+ },
+ "QA_NO_LIMIT": {
+  "file": "QA_NO_LIMIT.wav",
+  "text": "目前没有识别到限速牌"
+ },
+ "QA_NOT_READY": {
+  "file": "QA_NOT_READY.wav",
+  "text": "我还不知道，请稍等"
+ },
+ "ACK_MUTE": {
+  "file": "ACK_MUTE.wav",
+  "text": "已静音"
+ },
+ "ACK_UNMUTE": {
+  "file": "ACK_UNMUTE.wav",
+  "text": "已打开语音播报"
+ },
+ "ACK_VOL_UP": {
+  "file": "ACK_VOL_UP.wav",
+  "text": "音量已调大"
+ },
+ "ACK_VOL_DOWN": {
+  "file": "ACK_VOL_DOWN.wav",
+  "text": "音量已调小"
+ },
+ "ACK_VIEW": {
+  "file": "ACK_VIEW.wav",
+  "text": "已切换视图"
+ },
+ "ACK_DRIVE_ON": {
+  "file": "ACK_DRIVE_ON.wav",
+  "text": "智驾已启动"
+ },
+ "ACK_DRIVE_OFF": {
+  "file": "ACK_DRIVE_OFF.wav",
+  "text": "智驾已停止"
+ },
+ "NZP_ON": {
+  "file": "NZP_ON.wav",
+  "text": "NZP已激活"
+ },
+ "NZP_OFF": {
+  "file": "NZP_OFF.wav",
+  "text": "NZP已退出"
+ },
+ "ACK_OK": {
+  "file": "ACK_OK.wav",
+  "text": "好的"
+ },
+ "ENH_ON": {
+  "file": "ENH_ON.wav",
+  "text": "好的，自适应画面增强已启用"
+ },
+ "JUNC_L": {
+  "file": "JUNC_L.wav",
+  "text": "路口左转"
+ },
+ "JUNC_R": {
+  "file": "JUNC_R.wav",
+  "text": "路口右转"
+ },
+ "JUNC_S": {
+  "file": "JUNC_S.wav",
+  "text": "路口直行"
+ }
+}

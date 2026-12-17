@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ADAS 智能辅助驾驶
+Comment=装载 PCIe 驱动并启动 ADAS
+Exec=/userdata/ADAS_sw_test/adas_launch.sh
+Path=/userdata/ADAS_sw_test
+Icon=/userdata/ADAS_sw_test/adas_icon.png
+Terminal=false
+Categories=Utility;
+StartupNotify=false

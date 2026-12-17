@@ -1,0 +1,65 @@
+{
+ "provider": "rknn",
+ "match": {"threshold": 0.72},
+ "wake": {"mode": "kws",
+          "words": ["你好小紫", "嗨小紫", "你好小", "嗨小", "小紫"],
+          "threshold": 0.75},
+ "kws": {
+  "dir": "models/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01",
+  "encoder": "encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx",
+  "decoder": "decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx",
+  "joiner": "joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx",
+  "keywords_file": "keywords.txt",
+  "score": 1.0,
+  "threshold": 0.25,
+  "provider": "cpu",
+  "num_threads": 1
+ },
+ "asr": {
+  "dir": "models/sherpa-onnx-rk3568-streaming-zipformer-small-bilingual-zh-en-2023-02-16",
+  "encoder": "encoder.rknn",
+  "decoder": "decoder.rknn",
+  "joiner": "joiner.rknn",
+  "provider": "rknn",
+  "num_threads": 1,
+  "fallback": {
+   "dir": "models/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16",
+   "encoder": "encoder-epoch-99-avg-1.int8.onnx",
+   "decoder": "decoder-epoch-99-avg-1.int8.onnx",
+   "joiner": "joiner-epoch-99-avg-1.int8.onnx",
+   "provider": "cpu"
+  }
+ },
+ "asr_offline": {
+  "dir": "models/sherpa-onnx-paraformer-zh-2023-09-14",
+  "model": "model.int8.onnx",
+  "tokens": "tokens.txt",
+  "num_threads": 2
+ },
+ "prompts": {"dir": "prompts"},
+ "events": {"socket": "/tmp/veh_voice.sock"},
+ "audio": {
+  "capture_device": "auto",
+  "playback_device": "auto",
+  "record_cmd": "arecord -D {dev} -f S16_LE -r 16000 -c 1 -t raw -q",
+  "play_cmd": "aplay -D {dev} -q",
+  "mixer_cmd": "amixer -c {card} sset PCM {vol}%",
+  "volume": 60,
+  "capture_mixer_cmd": "amixer -c {card} sset Mic {vol}%",
+  "capture_volume": 90,
+  "capture_agc_cmd": "amixer -c {card} sset 'Auto Gain Control' off",
+  "input_gain": 2.0,
+  "vad_rms": 0.008
+ },
+ "endpoint": {
+  "partial_stable_ms": 600,
+  "trailing_silence_ms": 700,
+  "max_utterance_ms": 6000,
+  "no_speech_timeout_ms": 3000
+ },
+ "cooldowns": {
+  "RED_RUN": 5, "PED": 5, "FCW": 5, "CAR_NEAR": 3, "OBS": 3, "SOLID": 3,
+  "SIDE": 5, "OVER": 10, "TL": 15, "LIMIT": 10, "ZEBRA": 5, "STOP_SIGN": 5, "LANE": 3
+ },
+ "talk": {"mute": false, "timeout_prompt": false, "log_partial": true, "boot_announce": true}
+}

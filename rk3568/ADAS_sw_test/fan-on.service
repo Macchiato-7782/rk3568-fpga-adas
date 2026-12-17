@@ -1,0 +1,13 @@
+[Unit]
+Description=Fan ON (PWM0 / FAN_EN, JP6)
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/bash /userdata/ADAS_sw_test/fan_ctrl.sh --gpio
+StandardOutput=append:/var/log/fan-on.log
+StandardError=append:/var/log/fan-on.log
+
+[Install]
+WantedBy=multi-user.target

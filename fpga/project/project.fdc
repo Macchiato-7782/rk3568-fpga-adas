@@ -1,0 +1,1018 @@
+###==== BEGIN Clocks
+# 绯荤粺涓绘椂閽?25MHz 澶栭儴鏅舵尟,鍛ㄦ湡 40ns
+create_clock -name {ref_clk} [get_ports {free_clk}] -period {40.000} -waveform {0.000 20.000}
+###==== END Clocks
+
+###==== BEGIN "Generated Clocks"
+#------------------------- DDR3 鎺у埗鍣ㄥ唴閮ㄦ椂閽?-------------------------
+# rst_clk / ddrphy_sysclk:鐢?free_clk 缁?GPLL 鍊嶉浜х敓(DDR 鎺у埗鍣ㄦ椂閽熷煙)
+create_generated_clock -name {rst_clk} -source [get_ports {free_clk}] [get_pins {I_ips_ddr_top.u_ddrphy_top.rst_clk_gpll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {84} -divide_by {84}
+create_generated_clock -name {ddrphy_sysclk} -source [get_ports {free_clk}] [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_gpll/clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {84} -divide_by {16}
+# PHY 鏁版嵁閲囨牱鏃堕挓(bank0/1):DDR3 鎺ュ彛鏁版嵁鏃堕挓(宸垎 DQS 鍩?
+create_generated_clock -name {phy_dq_clk_0} -source [get_ports {free_clk}] [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].ddrphy_ppll/clkoutphy}] -master_clock [get_clocks {ref_clk}] -multiply_by {84} -divide_by {2}
+create_generated_clock -name {phy_dq_sysclk_0} -source [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].ddrphy_ppll/clkoutphy}] [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[0].u_ddrphy_ioclkdiv/CLKDIVOUT}] -master_clock [get_clocks {phy_dq_clk_0}] -edges {5 13 21} -edge_shift {0 0 0}
+set_multicycle_path 2 -from [get_clocks ddrphy_sysclk] -to [get_clocks phy_dq_sysclk_0]
+create_generated_clock -name {phy_dq_clk_1} -source [get_ports {free_clk}] [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].ddrphy_ppll/clkoutphy}] -master_clock [get_clocks {ref_clk}] -multiply_by {84} -divide_by {2}
+create_generated_clock -name {phy_dq_sysclk_1} -source [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].ddrphy_ppll/clkoutphy}] [get_pins {I_ips_ddr_top.u_ddrphy_top.ddrphy_slice_top.i_dqs_bank[1].u_ddrphy_ioclkdiv/CLKDIVOUT}] -master_clock [get_clocks {phy_dq_clk_1}] -edges {5 13 21} -edge_shift {0 0 0}
+set_multicycle_path 2 -from [get_clocks ddrphy_sysclk] -to [get_clocks phy_dq_sysclk_1]
+# PHY 閲囨牱鏃堕挓涓庢帶鍒跺櫒鏃堕挓寮傛(DDR 璁粌鑷姩瀵归綈),璁剧疆 0.4ns 涓嶇‘瀹氭€?set_clock_uncertainty {0.4} -from [get_clocks {ddrphy_sysclk}] -to [get_clocks {phy_dq_sysclk_0}] -setup -hold
+set_clock_uncertainty {0.4} -from [get_clocks {phy_dq_sysclk_0}] -to [get_clocks {ddrphy_sysclk}] -setup -hold
+set_clock_uncertainty {0.4} -from [get_clocks {ddrphy_sysclk}] -to [get_clocks {phy_dq_sysclk_1}] -setup -hold
+set_clock_uncertainty {0.4} -from [get_clocks {phy_dq_sysclk_1}] -to [get_clocks {ddrphy_sysclk}] -setup -hold
+# DDR 鍚勬椂閽熷煙浜掍笉鍚屾,鎸夌粍闅旂
+set_clock_groups -name ref_clk -asynchronous -group [get_clocks {ref_clk}]
+set_clock_groups -name rst_clk -asynchronous -group [get_clocks {rst_clk}]
+set_clock_groups -name phy_dq_clk_0 -asynchronous -group [get_clocks {phy_dq_clk_0}]
+set_clock_groups -name phy_dq_clk_1 -asynchronous -group [get_clocks {phy_dq_clk_1}]
+###==== END "Generated Clocks"
+
+###==== BEGIN "Inputs/Outputs"
+###==== END "Inputs/Outputs"
+
+###==== BEGIN "Delay Paths"
+###==== END "Delay Paths"
+
+###==== BEGIN Logical
+# DDR3 鎺у埗鍣ㄥ叧閿師璇竷灞€绾︽潫(鍘傚晢榛樿浣嶇疆)
+define_attribute {i:I_ips_ddr_top.u_ddrphy_top.u_ddrphy_cpd} {PAP_LOC} {DDRPHY_CPD_369_466}
+define_attribute {i:I_ips_ddr_top.u_ddrphy_top.ddrphy_reset_ctrl.ddrphy_ioclk_gate[0]} {PAP_LOC} {CLMA_357_354:FF3}
+define_attribute {i:I_ips_ddr_top.u_ddrphy_top.ddrphy_reset_ctrl.ddrphy_ioclk_gate[1]} {PAP_LOC} {CLMA_357_660:FF3}
+###==== END Logical
+
+###==== BEGIN Io Table
+#------------------------- DDR3 寮曡剼绾︽潫(SSTL15,1.5V) -------------------------
+# DQS0/DQS0_n:DDR3 鏁版嵁閫夐€氬樊鍒嗗
+define_attribute {p:mem_dqs[0]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dqs[0]} {PAP_IO_LOC} {P5}
+define_attribute {p:mem_dqs[0]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dqs[0]} {PAP_IO_STANDARD} {SSTL15D_I}
+define_attribute {p:mem_dqs[0]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dqs[0]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dqs[0]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dqs[0]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dqs[0]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dqs[0]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dqs[0]} {PAP_IO_DDR_RES} {60}
+define_attribute {p:mem_dqs[0]} {PAP_IO_CP_DYN_TERM} {ON}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_LOC} {P4}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_STANDARD} {SSTL15D_I}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_DDR_RES} {60}
+define_attribute {p:mem_dqs_n[0]} {PAP_IO_CP_DYN_TERM} {ON}
+
+define_attribute {p:mem_dqs[1]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dqs[1]} {PAP_IO_LOC} {M1}
+define_attribute {p:mem_dqs[1]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dqs[1]} {PAP_IO_STANDARD} {SSTL15D_I}
+define_attribute {p:mem_dqs[1]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dqs[1]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dqs[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dqs[1]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dqs[1]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dqs[1]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dqs[1]} {PAP_IO_DDR_RES} {60}
+define_attribute {p:mem_dqs[1]} {PAP_IO_CP_DYN_TERM} {ON}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_LOC} {L1}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_STANDARD} {SSTL15D_I}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_DDR_RES} {60}
+define_attribute {p:mem_dqs_n[1]} {PAP_IO_CP_DYN_TERM} {ON}
+
+define_attribute {p:mem_rst_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_rst_n} {PAP_IO_LOC} {T3}
+define_attribute {p:mem_rst_n} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_rst_n} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_rst_n} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_rst_n} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_rst_n} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_cke} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_cke} {PAP_IO_LOC} {W4}
+define_attribute {p:mem_cke} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_cke} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_cke} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_cke} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_cke} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_ck} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_ck} {PAP_IO_LOC} {Y4}
+define_attribute {p:mem_ck} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_ck} {PAP_IO_STANDARD} {SSTL15D_I}
+define_attribute {p:mem_ck} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_ck} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_ck} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_ck_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_ck_n} {PAP_IO_LOC} {AA4}
+define_attribute {p:mem_ck_n} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_ck_n} {PAP_IO_STANDARD} {SSTL15D_I}
+define_attribute {p:mem_ck_n} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_ck_n} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_ck_n} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_cs_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_cs_n} {PAP_IO_LOC} {V5}
+define_attribute {p:mem_cs_n} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_cs_n} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_cs_n} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_cs_n} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_cs_n} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_cas_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_cas_n} {PAP_IO_LOC} {U6}
+define_attribute {p:mem_cas_n} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_cas_n} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_cas_n} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_cas_n} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_cas_n} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_ras_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_ras_n} {PAP_IO_LOC} {W5}
+define_attribute {p:mem_ras_n} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_ras_n} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_ras_n} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_ras_n} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_ras_n} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_we_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_we_n} {PAP_IO_LOC} {W6}
+define_attribute {p:mem_we_n} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_we_n} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_we_n} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_we_n} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_we_n} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_odt} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_odt} {PAP_IO_LOC} {R6}
+define_attribute {p:mem_odt} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_odt} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_odt} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_odt} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_odt} {PAP_IO_SLEW} {FAST}
+
+define_attribute {p:mem_ba[2]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_ba[2]} {PAP_IO_LOC} {AB5}
+define_attribute {p:mem_ba[2]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_ba[2]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_ba[2]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_ba[2]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_ba[2]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_ba[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_ba[1]} {PAP_IO_LOC} {AA5}
+define_attribute {p:mem_ba[1]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_ba[1]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_ba[1]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_ba[1]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_ba[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_ba[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_ba[0]} {PAP_IO_LOC} {AA3}
+define_attribute {p:mem_ba[0]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_ba[0]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_ba[0]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_ba[0]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_ba[0]} {PAP_IO_SLEW} {FAST}
+
+define_attribute {p:mem_a[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[0]} {PAP_IO_LOC} {T1}
+define_attribute {p:mem_a[0]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[0]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[0]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[0]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[0]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[1]} {PAP_IO_LOC} {U1}
+define_attribute {p:mem_a[1]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[1]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[1]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[1]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[2]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[2]} {PAP_IO_LOC} {U2}
+define_attribute {p:mem_a[2]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[2]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[2]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[2]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[2]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[3]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[3]} {PAP_IO_LOC} {V2}
+define_attribute {p:mem_a[3]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[3]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[3]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[3]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[3]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[4]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[4]} {PAP_IO_LOC} {R3}
+define_attribute {p:mem_a[4]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[4]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[4]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[4]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[4]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[5]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[5]} {PAP_IO_LOC} {R2}
+define_attribute {p:mem_a[5]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[5]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[5]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[5]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[5]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[6]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[6]} {PAP_IO_LOC} {W2}
+define_attribute {p:mem_a[6]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[6]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[6]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[6]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[6]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[7]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[7]} {PAP_IO_LOC} {Y2}
+define_attribute {p:mem_a[7]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[7]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[7]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[7]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[7]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[8]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[8]} {PAP_IO_LOC} {W1}
+define_attribute {p:mem_a[8]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[8]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[8]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[8]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[8]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[9]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[9]} {PAP_IO_LOC} {Y1}
+define_attribute {p:mem_a[9]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[9]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[9]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[9]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[9]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[10]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[10]} {PAP_IO_LOC} {U3}
+define_attribute {p:mem_a[10]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[10]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[10]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[10]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[10]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[11]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[11]} {PAP_IO_LOC} {AA1}
+define_attribute {p:mem_a[11]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[11]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[11]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[11]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[11]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[12]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[12]} {PAP_IO_LOC} {AB1}
+define_attribute {p:mem_a[12]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[12]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[12]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[12]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[12]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[13]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[13]} {PAP_IO_LOC} {AB3}
+define_attribute {p:mem_a[13]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[13]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[13]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[13]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[13]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_a[14]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_a[14]} {PAP_IO_LOC} {AB2}
+define_attribute {p:mem_a[14]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_a[14]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_a[14]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_a[14]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_a[14]} {PAP_IO_SLEW} {FAST}
+
+define_attribute {p:mem_dq[15]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[15]} {PAP_IO_LOC} {K4}
+define_attribute {p:mem_dq[15]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[15]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[15]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[15]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[15]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[15]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[15]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[15]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[14]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[14]} {PAP_IO_LOC} {J4}
+define_attribute {p:mem_dq[14]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[14]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[14]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[14]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[14]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[14]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[14]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[14]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[13]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[13]} {PAP_IO_LOC} {L3}
+define_attribute {p:mem_dq[13]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[13]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[13]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[13]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[13]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[13]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[13]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[13]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[12]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[12]} {PAP_IO_LOC} {K3}
+define_attribute {p:mem_dq[12]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[12]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[12]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[12]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[12]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[12]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[12]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[12]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[11]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[11]} {PAP_IO_LOC} {M3}
+define_attribute {p:mem_dq[11]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[11]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[11]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[11]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[11]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[11]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[11]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[11]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[10]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[10]} {PAP_IO_LOC} {M2}
+define_attribute {p:mem_dq[10]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[10]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[10]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[10]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[10]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[10]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[10]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[10]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[9]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[9]} {PAP_IO_LOC} {K6}
+define_attribute {p:mem_dq[9]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[9]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[9]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[9]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[9]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[9]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[9]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[9]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[8]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[8]} {PAP_IO_LOC} {J6}
+define_attribute {p:mem_dq[8]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[8]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[8]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[8]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[8]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[8]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[8]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[8]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[7]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[7]} {PAP_IO_LOC} {N4}
+define_attribute {p:mem_dq[7]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[7]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[7]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[7]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[7]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[7]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[7]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[7]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[6]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[6]} {PAP_IO_LOC} {R1}
+define_attribute {p:mem_dq[6]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[6]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[6]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[6]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[6]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[6]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[6]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[6]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[5]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[5]} {PAP_IO_LOC} {P1}
+define_attribute {p:mem_dq[5]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[5]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[5]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[5]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[5]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[5]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[5]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[5]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[4]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[4]} {PAP_IO_LOC} {P2}
+define_attribute {p:mem_dq[4]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[4]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[4]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[4]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[4]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[4]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[4]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[4]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[3]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[3]} {PAP_IO_LOC} {N2}
+define_attribute {p:mem_dq[3]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[3]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[3]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[3]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[3]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[3]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[3]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[3]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[2]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[2]} {PAP_IO_LOC} {M6}
+define_attribute {p:mem_dq[2]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[2]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[2]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[2]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[2]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[2]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[2]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[2]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[1]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[1]} {PAP_IO_LOC} {M5}
+define_attribute {p:mem_dq[1]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[1]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[1]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[1]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[1]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[1]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[1]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dq[0]} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:mem_dq[0]} {PAP_IO_LOC} {P6}
+define_attribute {p:mem_dq[0]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dq[0]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dq[0]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dq[0]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dq[0]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dq[0]} {PAP_IO_VREF_MODE} {INT}
+define_attribute {p:mem_dq[0]} {PAP_IO_VREF_MODE_VALUE} {0.5}
+define_attribute {p:mem_dq[0]} {PAP_IO_DDR_TERM_MODE} {ON}
+define_attribute {p:mem_dm[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_dm[1]} {PAP_IO_LOC} {L5}
+define_attribute {p:mem_dm[1]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dm[1]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dm[1]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dm[1]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dm[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:mem_dm[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:mem_dm[0]} {PAP_IO_LOC} {N5}
+define_attribute {p:mem_dm[0]} {PAP_IO_VCCIO} {1.5}
+define_attribute {p:mem_dm[0]} {PAP_IO_STANDARD} {SSTL15_I}
+define_attribute {p:mem_dm[0]} {PAP_IO_DRIVE} {8.9}
+define_attribute {p:mem_dm[0]} {PAP_IO_UNUSED} {TRUE}
+define_attribute {p:mem_dm[0]} {PAP_IO_SLEW} {FAST}
+
+# ref_led 鎸囩ず LED(鏈惎鐢?娉ㄩ噴淇濈暀)
+#define_attribute {p:ref_led} {PAP_IO_DIRECTION} {OUTPUT}
+#define_attribute {p:ref_led} {PAP_IO_LOC} {M17}
+#define_attribute {p:ref_led} {PAP_IO_VCCIO} {1.8}
+#define_attribute {p:ref_led} {PAP_IO_STANDARD} {LVCMOS18}
+#define_attribute {p:ref_led} {PAP_IO_DRIVE} {4}
+#define_attribute {p:ref_led} {PAP_IO_SLEW} {FAST}
+#define_attribute {p:ref_led} {PAP_IO_NONE} {TRUE}  
+
+# 25MHz 涓绘櫠鎸緭鍏?define_attribute {p:free_clk} {PAP_IO_DIRECTION} {INPUT}     
+define_attribute {p:free_clk} {PAP_IO_LOC} {V4}          
+define_attribute {p:free_clk} {PAP_IO_VCCIO} {1.5}           
+define_attribute {p:free_clk} {PAP_IO_STANDARD} {LVCMOS15}   
+define_attribute {p:free_clk} {PAP_IO_UNUSED} {TRUE}         
+
+# 鏉跨骇澶嶄綅(鏈娇鐢?鍐呴儴鐢?PLL 閿佸畾浜х敓)
+#define_attribute {p:board_rst_n} {PAP_IO_DIRECTION} {INPUT}   
+#define_attribute {p:board_rst_n} {PAP_IO_LOC} {M15}        
+#define_attribute {p:board_rst_n} {PAP_IO_VCCIO} {1.8}         
+#define_attribute {p:board_rst_n} {PAP_IO_STANDARD} {LVCMOS18} 
+#define_attribute {p:board_rst_n} {PAP_IO_UNUSED} {TRUE}  
+
+###==== BEGIN Clocks 
+#------------------------- PCIe 鐢ㄦ埛鏃堕挓 -------------------------
+# pclk 125MHz(Gen2 x2)/ pclk_div2 62.5MHz(鐢ㄦ埛閫昏緫鏃堕挓)/ ref_clk1 100MHz(鍙傝€冩椂閽?
+create_clock -name {pclk} [get_pins {u_ips2l_pcie_wrap.U_IPS2L_PCIE_TOP.U_IPS2L_HSSTLP_PCIE_SOFT_PHY.pclk}] -period {4.000} -waveform {0.000 2.000}
+create_clock -name {pclk_div2} [get_pins {u_ips2l_pcie_wrap.U_IPS2L_PCIE_TOP.U_IPS2L_HSSTLP_PCIE_SOFT_PHY.pclk_div2}] -period {8.000} -waveform {0.000 4.000}
+create_clock -name {ref_clk1} [get_pins {u_ips2l_pcie_wrap.U_IPS2L_PCIE_TOP.U_IPS2L_HSSTLP_PCIE_SOFT_PHY/P_REFCK2CORE_0}] -period {10.000} -waveform {0.000 5.000}
+###==== END "create_clock"
+###==== BEGIN "create_generated_clock"
+###==== END "create_generated_clock"
+###==== BEGIN "set_clock_latency"
+###==== END "set_clock_latency"
+###==== BEGIN "set_clock_uncertainty"
+###==== END "set_clock_uncertainty"
+###==== BEGIN "set_clock_groups"
+# PCIe 涓変釜鏃堕挓鍩熷郊姝ゅ紓姝?鍒嗙粍闅旂
+set_clock_groups -name group_1 -asynchronous -group [get_clocks {pclk}]
+set_clock_groups -name group_2 -asynchronous -group [get_clocks {pclk_div2}]
+set_clock_groups -name group_3 -asynchronous -group [get_clocks {ref_clk1}]
+###==== END "set_clock_groups"
+###==== BEGIN "set_input_delay"
+###==== END "set_input_delay"
+
+###==== BEGIN "set_output_delay"
+###==== END "set_output_delay"
+
+###==== BEGIN "set_max_delay"
+###==== END "set_max_delay"
+
+###==== BEGIN "set_min_delay"
+###==== END "set_min_delay"
+
+###==== BEGIN "set_multicycle_path"
+###==== END "set_multicycle_path"
+
+###==== BEGIN "set_false_path"
+###==== END "set_false_path"
+
+###==== BEGIN Attributes - (Populated from tab in SCOPE, do not edit)
+###==== END Attributes
+
+###==== BEGIN Logical 
+# HSSTLP(PCIe PHY)鍘熻甯冨眬:鎸囧畾 PLL 涓庝袱鏉?Lane 鐨勭墿鐞嗕綅缃?define_attribute {i:u_ips2l_pcie_wrap.U_IPS2L_PCIE_TOP.U_IPS2L_HSSTLP_PCIE_SOFT_PHY.x2.GTP_HSST_2LANE_TOP.U_GTP_HSSTLP_WRAPPER.PLL0_ENABLE.U_GTP_HSSTLP_PLL0} {PAP_LOC} {HSSTLP_364_918:U0_HSSTLP_PLL}
+define_attribute {i:u_ips2l_pcie_wrap.U_IPS2L_PCIE_TOP.U_IPS2L_HSSTLP_PCIE_SOFT_PHY.x2.GTP_HSST_2LANE_TOP.U_GTP_HSSTLP_WRAPPER.CHANNEL0_ENABLE.U_GTP_HSSTLP_LANE0} {PAP_LOC} {HSSTLP_364_918:U0_HSSTLP_LANE}
+define_attribute {i:u_ips2l_pcie_wrap.U_IPS2L_PCIE_TOP.U_IPS2L_HSSTLP_PCIE_SOFT_PHY.x2.GTP_HSST_2LANE_TOP.U_GTP_HSSTLP_WRAPPER.CHANNEL1_ENABLE.U_GTP_HSSTLP_LANE1} {PAP_LOC} {HSSTLP_364_918:U1_HSSTLP_LANE}
+###==== END Logical
+
+###==== BEGIN Io Table
+# PCIe 鎸囩ず LED(鏈惎鐢?娉ㄩ噴淇濈暀)
+#define_attribute {p:pclk_led} {PAP_IO_DIRECTION} {OUTPUT}
+#define_attribute {p:pclk_led} {PAP_IO_LOC} {J16}
+#define_attribute {p:pclk_led} {PAP_IO_VCCIO} {1.8}
+#define_attribute {p:pclk_led} {PAP_IO_STANDARD} {LVCMOS18}
+#define_attribute {p:pclk_led} {PAP_IO_DRIVE} {4}
+#define_attribute {p:pclk_led} {PAP_IO_PULLUP} {TRUE}
+#define_attribute {p:pclk_led} {PAP_IO_SLEW} {SLOW}
+
+# PCIe 澶嶄綅(perst_n)
+define_attribute {p:perst_n} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:perst_n} {PAP_IO_LOC} {M16}
+define_attribute {p:perst_n} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:perst_n} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:perst_n} {PAP_IO_NONE} {TRUE}
+
+# PCIe 鍙傝€冩椂閽?宸垎杈撳叆)
+define_attribute {p:ref_clk_p} {PAP_IO_LOC} {F6}
+define_attribute {p:ref_clk_n} {PAP_IO_LOC} {E6}
+###==== END Io Table
+
+
+###==== BEGIN OV5640 Camera Input
+#------------------------- OV5640 鎽勫儚澶存椂閽?-------------------------
+# PLL 杈撳嚭鏃堕挓:10M(澶嶄綅璁℃暟)/ 25M(澶囩敤)/ 50M(鎽勫儚澶?I2C 鍒濆鍖?
+create_generated_clock -name {clk_10m} -source [get_ports {free_clk}] [get_nets {pll_inst.clkout0}] -master_clock [get_clocks {ref_clk}] -multiply_by {2} -divide_by {5}
+create_generated_clock -name {clk_25m} -source [get_ports {free_clk}] [get_nets {pll_inst.clkout1}] -master_clock [get_clocks {ref_clk}] -multiply_by {1} -divide_by {1}
+create_generated_clock -name {clk_50m} -source [get_ports {free_clk}] [get_nets {pll_inst.clkout2}] -master_clock [get_clocks {ref_clk}] -multiply_by {2} -divide_by {1}
+
+# 鎽勫儚澶村儚绱犳椂閽?OV5640 杈撳嚭绾?84MHz(鍛ㄦ湡 11.9ns),鍏抽棴涓撶敤鏃堕挓甯冪嚎
+define_attribute {n:cmos2_pclk} {PAP_CLOCK_DEDICATED_ROUTE} {FALSE}
+create_clock -name {cmos2_pclk} [get_ports {cmos2_pclk}] -period {11.900} -waveform {0.000 5.950}
+set_clock_uncertainty {0.200} [get_clocks {cmos2_pclk}] -setup -hold
+set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {cmos2_pclk}]
+
+# PLL 杈撳嚭鏃堕挓涓庡叾浣欐椂閽熷煙寮傛
+set_clock_groups -asynchronous -group [get_clocks {clk_10m}]
+set_clock_groups -asynchronous -group [get_clocks {clk_50m}]
+
+# cmos2_pclk_16bit 鐢辩‖浠跺垎棰戝櫒浜х敓,缁煎悎鍓嶇綉琛ㄥ悕涓嶇ǔ瀹?鐢卞伐鍏疯嚜鍔ㄦ帹鏂?#create_generated_clock -name {cmos2_pclk_16bit} -source [get_ports {cmos2_pclk}] [get_nets {cmos2_pclk_16bit}] -master_clock [get_clocks {cmos2_pclk}] -divide_by 2
+#set_clock_groups -asynchronous -group [get_clocks {cmos2_pclk_16bit}]
+
+#------------------------- OV5640 鏁版嵁/鎺у埗寮曡剼(LVCMOS33) -------------------------
+# 8bit 鍍忕礌鏁版嵁鎬荤嚎
+define_attribute {p:cmos2_data[7]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[7]} {PAP_IO_LOC} {AB18}
+define_attribute {p:cmos2_data[7]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[7]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[7]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[6]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[6]} {PAP_IO_LOC} {P17}
+define_attribute {p:cmos2_data[6]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[6]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:cmos2_data[6]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[5]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[5]} {PAP_IO_LOC} {W20}
+define_attribute {p:cmos2_data[5]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[5]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[5]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[4]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[4]} {PAP_IO_LOC} {W19}
+define_attribute {p:cmos2_data[4]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[4]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[4]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[3]} {PAP_IO_LOC} {P15}
+define_attribute {p:cmos2_data[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[3]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[2]} {PAP_IO_LOC} {R16}
+define_attribute {p:cmos2_data[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[1]} {PAP_IO_LOC} {V20}
+define_attribute {p:cmos2_data[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_data[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_data[0]} {PAP_IO_LOC} {U17}
+define_attribute {p:cmos2_data[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_data[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_data[0]} {PAP_IO_NONE} {TRUE}
+
+# I2C 閰嶇疆鎺ュ彛(SCL/SDA,寮€婕?
+define_attribute {p:cmos2_scl} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:cmos2_scl} {PAP_IO_LOC} {U20}
+define_attribute {p:cmos2_scl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_scl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_scl} {PAP_IO_DRIVE} {8}
+define_attribute {p:cmos2_scl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_scl} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:cmos2_sda} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:cmos2_sda} {PAP_IO_LOC} {N17}
+define_attribute {p:cmos2_sda} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_sda} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_sda} {PAP_IO_DRIVE} {8}
+define_attribute {p:cmos2_sda} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_sda} {PAP_IO_SLEW} {SLOW}
+
+# 鎽勫儚澶村浣嶈緭鍑?define_attribute {p:cmos2_reset} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:cmos2_reset} {PAP_IO_LOC} {AA21}
+define_attribute {p:cmos2_reset} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_reset} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_reset} {PAP_IO_DRIVE} {8}
+define_attribute {p:cmos2_reset} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_reset} {PAP_IO_SLEW} {SLOW}
+
+# 琛屽悓姝?/ 鍍忕礌鏃堕挓 / 甯у悓姝ヨ緭鍏?define_attribute {p:cmos2_href} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_href} {PAP_IO_LOC} {U18}
+define_attribute {p:cmos2_href} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_href} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_href} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_pclk} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_pclk} {PAP_IO_LOC} {P16}
+define_attribute {p:cmos2_pclk} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_pclk} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_pclk} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos2_vsync} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos2_vsync} {PAP_IO_LOC} {R17}
+define_attribute {p:cmos2_vsync} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos2_vsync} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos2_vsync} {PAP_IO_NONE} {TRUE}
+
+# 鎽勫儚澶村垵濮嬪寲瀹屾垚鎸囩ず LED
+define_attribute {p:cmos_init_done[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:cmos_init_done[1]} {PAP_IO_LOC} {J16}
+define_attribute {p:cmos_init_done[1]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:cmos_init_done[1]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:cmos_init_done[1]} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos_init_done[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos_init_done[1]} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_LOC} {M17}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos_init_done[0]} {PAP_IO_SLEW} {FAST}
+
+# 鎽勫儚澶存暟鎹?鍚屾杈撳叆鎵撲竴鎷嶅埌 IO 瀵勫瓨鍣?娑堥櫎浜氱ǔ鎬?
+define_attribute {p:cmos2_data[7]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[6]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[5]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[4]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[3]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[2]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[1]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_data[0]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_href} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos2_vsync} {PAP_IO_REGISTER} {TRUE}
+
+# KEY0 鎸夐敭(Sobel 闃堝€艰皟鑺?/ 甯фā寮忓垏鎹?
+define_attribute {p:KEY0} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:KEY0} {PAP_IO_LOC} {M15}
+define_attribute {p:KEY0} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:KEY0} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:KEY0} {PAP_IO_NONE} {TRUE}
+###==== BEGIN Camera Clocks (3 ch) ====
+# CAM0/CAM1 = 鏉胯浇 J8; CAM2 = FMC(484 鏉? 妯″潡B鍙崇洰
+define_attribute {n:cmos1_pclk} {PAP_CLOCK_DEDICATED_ROUTE} {FALSE}
+define_attribute {n:cmos4_pclk} {PAP_CLOCK_DEDICATED_ROUTE} {FALSE}
+create_clock -name {cmos1_pclk} [get_ports {cmos1_pclk}] -period {11.900} -waveform {0.000 5.950}
+create_clock -name {cmos4_pclk} [get_ports {cmos4_pclk}] -period {11.900} -waveform {0.000 5.950}
+set_clock_uncertainty {0.200} [get_clocks {cmos1_pclk}] -setup -hold
+set_clock_uncertainty {0.200} [get_clocks {cmos4_pclk}] -setup -hold
+set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {cmos1_pclk}]
+set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {cmos4_pclk}]
+###==== END Camera Clocks ====
+
+###==== BEGIN cmos1 (鏉胯浇J8 CAM0 宸︾洰) ====
+define_attribute {p:cmos1_data[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[0]} {PAP_IO_LOC} {Y18}
+define_attribute {p:cmos1_data[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[0]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[1]} {PAP_IO_LOC} {AA19}
+define_attribute {p:cmos1_data[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[2]} {PAP_IO_LOC} {AB20}
+define_attribute {p:cmos1_data[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[3]} {PAP_IO_LOC} {V19}
+define_attribute {p:cmos1_data[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[3]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[4]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[4]} {PAP_IO_LOC} {L13}
+define_attribute {p:cmos1_data[4]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:cmos1_data[4]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:cmos1_data[4]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[5]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[5]} {PAP_IO_LOC} {AB22}
+define_attribute {p:cmos1_data[5]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[5]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[5]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[6]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[6]} {PAP_IO_LOC} {Y19}
+define_attribute {p:cmos1_data[6]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[6]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[6]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[7]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_data[7]} {PAP_IO_LOC} {AB21}
+define_attribute {p:cmos1_data[7]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_data[7]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_data[7]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_scl} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:cmos1_scl} {PAP_IO_LOC} {R14}
+define_attribute {p:cmos1_scl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_scl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_scl} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos1_scl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_scl} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos1_sda} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:cmos1_sda} {PAP_IO_LOC} {P14}
+define_attribute {p:cmos1_sda} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_sda} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_sda} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos1_sda} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_sda} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos1_reset} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:cmos1_reset} {PAP_IO_LOC} {V18}
+define_attribute {p:cmos1_reset} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_reset} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_reset} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos1_reset} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_reset} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos1_href} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_href} {PAP_IO_LOC} {N15}
+define_attribute {p:cmos1_href} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_href} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_href} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_pclk} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_pclk} {PAP_IO_LOC} {T18}
+define_attribute {p:cmos1_pclk} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_pclk} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_pclk} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_vsync} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos1_vsync} {PAP_IO_LOC} {W17}
+define_attribute {p:cmos1_vsync} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos1_vsync} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos1_vsync} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos1_data[0]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[1]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[2]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[3]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[4]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[5]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[6]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_data[7]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_href} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos1_vsync} {PAP_IO_REGISTER} {TRUE}
+###==== END cmos1 ====
+###==== BEGIN cmos4 (FMC 484鏉?CAM2 妯″潡B鍙崇洰) ====
+define_attribute {p:cmos4_data[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[0]} {PAP_IO_LOC} {C19}
+define_attribute {p:cmos4_data[0]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[0]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[0]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[1]} {PAP_IO_LOC} {B16}
+define_attribute {p:cmos4_data[1]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[1]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[1]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[2]} {PAP_IO_LOC} {B15}
+define_attribute {p:cmos4_data[2]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[2]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[2]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[3]} {PAP_IO_LOC} {E13}
+define_attribute {p:cmos4_data[3]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[3]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[3]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[4]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[4]} {PAP_IO_LOC} {C20}
+define_attribute {p:cmos4_data[4]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[4]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[4]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[5]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[5]} {PAP_IO_LOC} {E18}
+define_attribute {p:cmos4_data[5]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[5]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[5]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[6]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[6]} {PAP_IO_LOC} {E16}
+define_attribute {p:cmos4_data[6]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[6]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[6]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[7]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_data[7]} {PAP_IO_LOC} {D16}
+define_attribute {p:cmos4_data[7]} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_data[7]} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_data[7]} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_scl} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:cmos4_scl} {PAP_IO_LOC} {E14}
+define_attribute {p:cmos4_scl} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_scl} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_scl} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos4_scl} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_scl} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos4_sda} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:cmos4_sda} {PAP_IO_LOC} {F16}
+define_attribute {p:cmos4_sda} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_sda} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_sda} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos4_sda} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_sda} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos4_reset} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:cmos4_reset} {PAP_IO_LOC} {B13}
+define_attribute {p:cmos4_reset} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_reset} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_reset} {PAP_IO_DRIVE} {4}
+define_attribute {p:cmos4_reset} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_reset} {PAP_IO_SLEW} {FAST}
+define_attribute {p:cmos4_href} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_href} {PAP_IO_LOC} {A16}
+define_attribute {p:cmos4_href} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_href} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_href} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_pclk} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_pclk} {PAP_IO_LOC} {C18}
+define_attribute {p:cmos4_pclk} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_pclk} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_pclk} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_vsync} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:cmos4_vsync} {PAP_IO_LOC} {A15}
+define_attribute {p:cmos4_vsync} {PAP_IO_VCCIO} {3.3}
+define_attribute {p:cmos4_vsync} {PAP_IO_STANDARD} {LVCMOS33}
+define_attribute {p:cmos4_vsync} {PAP_IO_NONE} {TRUE}
+define_attribute {p:cmos4_data[0]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[1]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[2]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[3]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[4]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[5]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[6]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_data[7]} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_href} {PAP_IO_REGISTER} {TRUE}
+define_attribute {p:cmos4_vsync} {PAP_IO_REGISTER} {TRUE}
+###==== END cmos4 ====
+
+
+###==== BEGIN Ethernet (RGMII, YT8521 / SFP2 光电口) ====
+# 时钟: rgmii_rxc 的 create_clock 已前移到文件头 "Clocks (Ethernet)" 区块
+#       (必须早于 "Generated Clocks (Ethernet)" 里的 create_generated_clock)
+#define: create_clock -name {rgmii_rxc} [get_ports {rgmii_rxc}] -period {8} -waveform {0.000 4.000}
+
+define_attribute {p:sfp_disable} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:sfp_disable} {PAP_IO_LOC} {L15}
+define_attribute {p:sfp_disable} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:sfp_disable} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:sfp_disable} {PAP_IO_DRIVE} {4}
+define_attribute {p:sfp_disable} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:sfp_mod_abs} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:sfp_mod_abs} {PAP_IO_LOC} {L14}
+define_attribute {p:sfp_mod_abs} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:sfp_mod_abs} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:sfp_mod_abs} {PAP_IO_DRIVE} {4}
+define_attribute {p:sfp_mod_abs} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:phy_rst_n} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:phy_rst_n} {PAP_IO_LOC} {H15}
+define_attribute {p:phy_rst_n} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:phy_rst_n} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:phy_rst_n} {PAP_IO_DRIVE} {4}
+define_attribute {p:phy_rst_n} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:e_mdio} {PAP_IO_DIRECTION} {INOUT}
+define_attribute {p:e_mdio} {PAP_IO_LOC} {H18}
+define_attribute {p:e_mdio} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:e_mdio} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:e_mdio} {PAP_IO_DRIVE} {8}
+define_attribute {p:e_mdio} {PAP_IO_NONE} {TRUE}
+define_attribute {p:e_mdio} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:e_mdc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:e_mdc} {PAP_IO_LOC} {H17}
+define_attribute {p:e_mdc} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:e_mdc} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:e_mdc} {PAP_IO_DRIVE} {8}
+define_attribute {p:e_mdc} {PAP_IO_NONE} {TRUE}
+define_attribute {p:e_mdc} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:rgmii_txd[3]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_LOC} {K21}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[3]} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:rgmii_txd[2]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_LOC} {K22}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_SLEW} {SLOW}
+define_attribute {p:rgmii_txd[2]} {PAP_IO_OPEN_DRAIN} {OFF}
+
+define_attribute {p:rgmii_txd[1]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_LOC} {M21}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[1]} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:rgmii_txd[0]} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_LOC} {L21}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_DRIVE} {12}
+define_attribute {p:rgmii_txd[0]} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:rgmii_txc} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txc} {PAP_IO_LOC} {J20}
+define_attribute {p:rgmii_txc} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_txc} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_txc} {PAP_IO_DRIVE} {8}
+define_attribute {p:rgmii_txc} {PAP_IO_SLEW} {FAST}
+
+define_attribute {p:rgmii_txctl} {PAP_IO_DIRECTION} {OUTPUT}
+define_attribute {p:rgmii_txctl} {PAP_IO_LOC} {J21}
+define_attribute {p:rgmii_txctl} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_txctl} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_txctl} {PAP_IO_DRIVE} {8}
+define_attribute {p:rgmii_txctl} {PAP_IO_SLEW} {SLOW}
+
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_LOC} {G20}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_rxd[3]} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_LOC} {H20}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_rxd[2]} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_LOC} {H22}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_rxd[1]} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_LOC} {J22}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_rxd[0]} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:rgmii_rxc} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxc} {PAP_IO_LOC} {J19}
+define_attribute {p:rgmii_rxc} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_rxc} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_rxc} {PAP_IO_NONE} {TRUE}
+
+define_attribute {p:rgmii_rxctl} {PAP_IO_DIRECTION} {INPUT}
+define_attribute {p:rgmii_rxctl} {PAP_IO_LOC} {H19}
+define_attribute {p:rgmii_rxctl} {PAP_IO_VCCIO} {1.8}
+define_attribute {p:rgmii_rxctl} {PAP_IO_STANDARD} {LVCMOS18}
+define_attribute {p:rgmii_rxctl} {PAP_IO_NONE} {TRUE}
+
+###==== BEGIN "Clocks (Ethernet)"
+#---- 以太网时钟: rgmii_rxc 来自外部 PHY(YT8521), 125MHz ----
+create_clock -name {rgmii_rxc} [get_ports {rgmii_rxc}] -period {8} -waveform {0.000 4.000}
+#---- 以太网采样时钟: 在顶层网 rgmii_clk_90p(=GPLL 相移输出)上显式命名 ----
+# 波形沿用 GPLL 实际相移(原自动推断时钟为 2.625/6.625)
+# 说明: 不能对 GPLL 内部引脚用 create_generated_clock —— 该引脚在约束导入
+#       阶段(RTL 网表)尚不可见; 也不能引用自动推断的时钟名(综合后才生成)。
+create_clock -name {eth_rgmii_clk} [get_nets {rgmii_clk_90p}] -period {8.000} -waveform {2.625 6.625}
+#---- 以太网时钟域声明为异步 ----
+# 以太网时钟来自外部 PHY, 与本板所有内部时钟异步; 跨域全部由
+# W_FIFO / R_FIFO 等异步 FIFO 承担。必须声明异步, 否则工具会把 FIFO
+# 内部的格雷码指针同步路径当成同步路径分析, 报出假违例。
+# 注: 必须放在本区块(以太网引脚属性之后), 且 create_generated_clock
+#     必须晚于被它引用的 create_clock / 端口定义。
+set_clock_groups -name eth_rgmii     -asynchronous -group [get_clocks {rgmii_rxc}]
+set_clock_groups -name eth_rgmii_clk -asynchronous -group [get_clocks {eth_rgmii_clk}]
+###==== END "Clocks (Ethernet)"
+###==== END Ethernet ====

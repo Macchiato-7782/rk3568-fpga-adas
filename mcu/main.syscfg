@@ -1,0 +1,302 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "MSPM0G350X" --part "Default" --package "LQFP-64(PM)" --product "mspm0_sdk@2.04.00.06"
+ * @v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --product "mspm0_sdk@2.04.00.06"
+ * @versions {"tool":"1.23.1+4034"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const GPIO   = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const GPIO1  = GPIO.addInstance();
+const GPIO3  = GPIO.addInstance();
+const GPIO4  = GPIO.addInstance();
+const GPIO6  = GPIO.addInstance();
+/* 2026-09-30: 8 路灰度传感器未接线、不使用 → 已停用 GPIO_GRAY_SENSOR,
+ * 腾出 PB17/PB25/PA25/PA27/PB24/PA22/PA15/PB18 共 8 个脚;
+ * 需要恢复时取消下面这行注释, 并把文件末尾注释掉的 GPIO7 配置块还原。 */
+// const GPIO7  = GPIO.addInstance();
+const PWM    = scripting.addModule("/ti/driverlib/PWM", {}, false);
+const PWM1   = PWM.addInstance();
+const QEI    = scripting.addModule("/ti/driverlib/QEI", {}, false);
+const QEI1   = QEI.addInstance();
+const SPI    = scripting.addModule("/ti/driverlib/SPI", {}, false);
+const SPI1   = SPI.addInstance();
+const SYSCTL = scripting.addModule("/ti/driverlib/SYSCTL");
+const TIMER  = scripting.addModule("/ti/driverlib/TIMER", {}, false);
+const TIMER1 = TIMER.addInstance();
+const UART   = scripting.addModule("/ti/driverlib/UART", {}, false);
+const UART1  = UART.addInstance();
+const UART3  = UART.addInstance();
+const UART4  = UART.addInstance();
+const UART5  = UART.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+const divider9       = system.clockTree["UDIV"];
+divider9.divideValue = 2;
+
+const gate7  = system.clockTree["MFCLKGATE"];
+gate7.enable = true;
+
+const multiplier2         = system.clockTree["PLL_QDIV"];
+multiplier2.multiplyValue = 4;
+
+const mux4       = system.clockTree["EXHFMUX"];
+mux4.inputSelect = "EXHFMUX_XTAL";
+
+const mux8       = system.clockTree["HSCLKMUX"];
+mux8.inputSelect = "HSCLKMUX_SYSPLL0";
+
+const mux12       = system.clockTree["SYSPLLMUX"];
+mux12.inputSelect = "zSYSPLLMUX_HFCLK";
+
+const pinFunction4        = system.clockTree["HFXT"];
+pinFunction4.inputFreq    = 40;
+pinFunction4.enable       = true;
+pinFunction4.HFXTStartup  = 10;
+pinFunction4.HFCLKMonitor = true;
+
+GPIO1.$name                         = "LED";
+GPIO1.port                          = "PORTB";
+GPIO1.associatedPins[0].$name       = "PIN_22";
+GPIO1.associatedPins[0].pin.$assign = "PB22";
+
+const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
+
+GPIO3.$name                         = "GPIO_OLED_SW_I2C";
+GPIO3.associatedPins.create(2);
+GPIO3.associatedPins[0].$name       = "PIN_OLED_SDA";
+GPIO3.associatedPins[0].pin.$assign = "PA0";
+GPIO3.associatedPins[1].$name       = "PIN_OLED_SCL";
+GPIO3.associatedPins[1].pin.$assign = "PA1";
+
+GPIO4.$name                         = "GPIO_TB6612";
+GPIO4.associatedPins.create(4);
+GPIO4.associatedPins[0].$name       = "PIN_AIN1";
+GPIO4.associatedPins[0].direction   = "OUTPUT";
+GPIO4.associatedPins[0].pin.$assign = "PB13";
+GPIO4.associatedPins[1].$name       = "PIN_AIN2";
+GPIO4.associatedPins[1].direction   = "OUTPUT";
+GPIO4.associatedPins[1].pin.$assign = "PB12";
+GPIO4.associatedPins[2].$name       = "PIN_BIN1";
+GPIO4.associatedPins[2].direction   = "OUTPUT";
+GPIO4.associatedPins[2].pin.$assign = "PB8";
+GPIO4.associatedPins[3].$name       = "PIN_BIN2";
+GPIO4.associatedPins[3].direction   = "OUTPUT";
+GPIO4.associatedPins[3].pin.$assign = "PB9";
+
+GPIO6.$name                               = "GPIO_ENCODER_RIGHT";
+GPIO6.port                                = "PORTA";
+GPIO6.associatedPins.create(2);
+GPIO6.associatedPins[0].$name             = "PIN_RIGHT_A";
+GPIO6.associatedPins[0].direction         = "INPUT";
+GPIO6.associatedPins[0].internalResistor  = "PULL_UP";
+GPIO6.associatedPins[0].interruptEn       = true;
+GPIO6.associatedPins[0].interruptPriority = "3";
+GPIO6.associatedPins[0].polarity          = "RISE_FALL";
+GPIO6.associatedPins[0].pin.$assign       = "PA8";
+GPIO6.associatedPins[1].$name             = "PIN_RIGHT_B";
+GPIO6.associatedPins[1].direction         = "INPUT";
+GPIO6.associatedPins[1].internalResistor  = "PULL_UP";
+GPIO6.associatedPins[1].interruptEn       = true;
+GPIO6.associatedPins[1].interruptPriority = "3";
+GPIO6.associatedPins[1].polarity          = "RISE_FALL";
+GPIO6.associatedPins[1].pin.$assign       = "PA9";
+
+/* ── 8 路灰度循迹传感器 (2026-09-30 停用: 未接线/不使用) ─────────────
+ * 停用后腾出的引脚: PB17 PB25 PA25 PA27 PB24 PA22 PA15 PB18
+ * 恢复方法: 打开文件顶部 `const GPIO7 = GPIO.addInstance();` 的注释,
+ *           再把下面整块取消注释, 然后重新生成 SysConfig。
+ * 注意: 驱动 Driver/gray/gray.c 用 #if defined(GPIO_GRAY_SENSOR_CH1_PIN)
+ *       保护, 停用时 gray_read() 恒返回 0xFF, 与"接了内部上拉但没插传感器"
+ *       时的读数一致 → 停用前后上层行为完全相同。
+ *
+ * const GPIO7.$name                         = "GPIO_GRAY_SENSOR";
+ * GPIO7.associatedPins.create(8);
+ * GPIO7.associatedPins[0].$name       = "CH1";
+ * GPIO7.associatedPins[0].direction   = "INPUT";
+ * GPIO7.associatedPins[0].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[0].pin.$assign = "PB17";
+ * GPIO7.associatedPins[1].$name       = "CH2";
+ * GPIO7.associatedPins[1].direction   = "INPUT";
+ * GPIO7.associatedPins[1].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[1].pin.$assign = "PB25";
+ * GPIO7.associatedPins[2].$name       = "CH3";
+ * GPIO7.associatedPins[2].direction   = "INPUT";
+ * GPIO7.associatedPins[2].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[2].pin.$assign = "PA25";
+ * GPIO7.associatedPins[3].$name       = "CH4";
+ * GPIO7.associatedPins[3].direction   = "INPUT";
+ * GPIO7.associatedPins[3].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[3].pin.$assign = "PA27";
+ * GPIO7.associatedPins[4].$name       = "CH5";
+ * GPIO7.associatedPins[4].direction   = "INPUT";
+ * GPIO7.associatedPins[4].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[4].pin.$assign = "PB24";
+ * GPIO7.associatedPins[5].$name       = "CH6";
+ * GPIO7.associatedPins[5].direction   = "INPUT";
+ * GPIO7.associatedPins[5].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[5].pin.$assign = "PA22";
+ * GPIO7.associatedPins[6].$name       = "CH7";
+ * GPIO7.associatedPins[6].direction   = "INPUT";
+ * GPIO7.associatedPins[6].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[6].pin.$assign = "PA15";
+ * GPIO7.associatedPins[7].$name       = "CH8";
+ * GPIO7.associatedPins[7].direction   = "INPUT";
+ * GPIO7.associatedPins[7].internalResistor  = "PULL_UP";
+ * GPIO7.associatedPins[7].pin.$assign = "PB18";
+ * ─────────────────────────────────────────────────────────────────── */
+
+const GPIO8  = GPIO.addInstance();
+GPIO8.$name                         = "GPIO_BTN1";
+GPIO8.associatedPins[0].$name       = "PIN_BTN1";
+GPIO8.associatedPins[0].direction   = "INPUT";
+GPIO8.associatedPins[0].internalResistor = "PULL_UP";
+GPIO8.associatedPins[0].pin.$assign = "PA18";
+
+const GPIO9  = GPIO.addInstance();
+GPIO9.$name                         = "GPIO_BTN2";
+GPIO9.associatedPins[0].$name       = "PIN_BTN2";
+GPIO9.associatedPins[0].direction   = "INPUT";
+GPIO9.associatedPins[0].internalResistor = "PULL_UP";
+GPIO9.associatedPins[0].pin.$assign = "PB14";
+
+// 蜂鸣器: 高电平触发 (有源蜂鸣器; 无源蜂鸣器需改 PWM 驱动)
+const GPIO10 = GPIO.addInstance();
+GPIO10.$name                        = "GPIO_BEEP";
+GPIO10.associatedPins[0].$name      = "PIN_BEEP";
+GPIO10.associatedPins[0].direction  = "OUTPUT";
+GPIO10.associatedPins[0].pin.$assign = "PB7";
+
+// ── MPU6050 陀螺仪 (2026-09-30 新增): 硬件 I2C0 + Data-Ready 中断 ──
+//   SDA = PA28 (I2C0_SDA),  SCL = PA31 (I2C0_SCL),  Fast Mode 400kHz
+//   INT = PA7 (输入/上拉/下降沿; 驱动侧 MPU6050 INT_PIN_CFG=0x80 → 低有效 50us 脉冲)
+//   与 OLED 的软件 I2C(PA0/PA1) 完全独立, 不会互相干扰
+const I2C    = scripting.addModule("/ti/driverlib/I2C", {}, false);
+const I2C1   = I2C.addInstance();
+I2C1.$name                              = "I2C_MPU6050";
+I2C1.basicEnableController              = true;
+I2C1.basicClockSource                   = "BUSCLK";
+I2C1.basicClockSourceDivider            = 1;
+I2C1.basicControllerStandardBusSpeed    = "Fast";
+I2C1.basicEnableController10BitAddress  = false;
+I2C1.peripheral.$assign                 = "I2C0";
+I2C1.peripheral.sdaPin.$assign          = "PA28";
+I2C1.peripheral.sclPin.$assign          = "PA31";
+I2C1.sdaPinConfig.$name                 = "ti_driverlib_gpio_GPIOPinGeneric26";
+I2C1.sclPinConfig.$name                 = "ti_driverlib_gpio_GPIOPinGeneric27";
+
+const GPIO11 = GPIO.addInstance();
+GPIO11.$name                               = "GPIO_MPU6050";
+GPIO11.associatedPins[0].$name             = "PIN_INT";
+GPIO11.associatedPins[0].direction         = "INPUT";
+GPIO11.associatedPins[0].internalResistor  = "PULL_UP";
+GPIO11.associatedPins[0].interruptEn       = true;
+GPIO11.associatedPins[0].interruptPriority = "3";
+GPIO11.associatedPins[0].polarity          = "FALL";
+GPIO11.associatedPins[0].pin.$assign       = "PA7";
+
+// WS2812B 灯带: SPI0 + DMA 方案 (3bit 编码, 硬件时序)
+//   MOSI(数据) = PA14,  SCLK = PA12(仅占位, 不接线; 原 PA12 按键功能未使用)
+//   2.5MHz SPI 时钟 → 每数据位 0码 T0H=0.4µs / 1码 T1H=0.8µs, 符合规格书
+SPI1.$name                          = "SPI_WS";
+SPI1.targetBitRate                  = 2500000;
+SPI1.chipSelect                     = [];
+SPI1.frameFormat                    = "MOTO3";
+SPI1.peripheral.$assign             = "SPI0";
+SPI1.peripheral.sclkPin.$assign     = "PA12";
+SPI1.peripheral.mosiPin.$assign     = "PA14";
+SPI1.sclkPinConfig.$name            = "ti_driverlib_gpio_GPIOPinGeneric20";
+SPI1.mosiPinConfig.$name            = "ti_driverlib_gpio_GPIOPinGeneric21";
+SPI1.misoPinConfig.$name            = "ti_driverlib_gpio_GPIOPinGeneric22";
+SPI1.enabledDMAEvent2Triggers       = "DL_SPI_DMA_INTERRUPT_TX";
+SPI1.DMA_CHANNEL_EVENT2.$name       = "DMA_WS";
+SPI1.DMA_CHANNEL_EVENT2.addressMode = "b2f";
+SPI1.DMA_CHANNEL_EVENT2.srcLength   = "BYTE";
+SPI1.DMA_CHANNEL_EVENT2.dstLength   = "BYTE";
+SPI1.DMA_CHANNEL_EVENT2.peripheral.$assign = "DMA_CH0";
+
+PWM1.$name                              = "PWM_TB6612";
+PWM1.timerCount                         = 2000;
+PWM1.peripheral.$assign                 = "TIMG6";
+PWM1.peripheral.ccp0Pin.$assign         = "PB26";
+PWM1.peripheral.ccp1Pin.$assign         = "PB27";
+PWM1.PWM_CHANNEL_0.$name                = "ti_driverlib_pwm_PWMTimerCC0";
+PWM1.PWM_CHANNEL_1.$name                = "ti_driverlib_pwm_PWMTimerCC1";
+PWM1.ccp0PinConfig.direction            = scripting.forceWrite("OUTPUT");
+PWM1.ccp0PinConfig.hideOutputInversion  = scripting.forceWrite(false);
+PWM1.ccp0PinConfig.onlyInternalResistor = scripting.forceWrite(false);
+PWM1.ccp0PinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+PWM1.ccp0PinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric4";
+PWM1.ccp1PinConfig.direction            = scripting.forceWrite("OUTPUT");
+PWM1.ccp1PinConfig.hideOutputInversion  = scripting.forceWrite(false);
+PWM1.ccp1PinConfig.onlyInternalResistor = scripting.forceWrite(false);
+PWM1.ccp1PinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+PWM1.ccp1PinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric5";
+
+QEI1.$name                              = "QEI_ENCODER_LEFT";
+QEI1.peripheral.$assign                 = "TIMG8";
+QEI1.peripheral.ccp0Pin.$assign         = "PA26";
+QEI1.peripheral.ccp1Pin.$assign         = "PA30";
+QEI1.ccp0PinConfig.hideOutputInversion  = scripting.forceWrite(false);
+QEI1.ccp0PinConfig.onlyInternalResistor = scripting.forceWrite(false);
+QEI1.ccp0PinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+QEI1.ccp0PinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric6";
+QEI1.ccp1PinConfig.hideOutputInversion  = scripting.forceWrite(false);
+QEI1.ccp1PinConfig.onlyInternalResistor = scripting.forceWrite(false);
+QEI1.ccp1PinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+QEI1.ccp1PinConfig.$name                = "ti_driverlib_gpio_GPIOPinGeneric7";
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.clockTreeEn           = true;
+
+TIMER1.$name              = "TIMER_0";
+TIMER1.timerPeriod        = "10 ms";
+TIMER1.timerMode          = "PERIODIC";
+TIMER1.interrupts         = ["ZERO"];
+TIMER1.peripheral.$assign = "TIMG12";
+
+UART1.$name                    = "UART_0";
+UART1.enabledInterrupts        = ["RX"];
+UART1.targetBaudRate           = 115200;
+UART1.peripheral.rxPin.$assign = "PA11";
+UART1.peripheral.txPin.$assign = "PA10";
+UART1.txPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric0";
+UART1.rxPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric1";
+
+UART3.$name                    = "UART_2";
+UART3.targetBaudRate           = 9600;
+UART3.peripheral.$assign       = "UART2";
+UART3.peripheral.txPin.$assign = "PB15";
+UART3.peripheral.rxPin.$assign = "PB16";
+UART3.txPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric12";
+UART3.rxPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric13";
+
+// 串口版激光测距模块 (VL53L0X-UART): 模块 TX -> PB3(UART3_RX), 模块 RX -> PB2(UART3_TX)
+UART4.$name                    = "UART_3";
+UART4.enabledInterrupts        = ["RX"];
+UART4.targetBaudRate           = 115200;
+UART4.peripheral.$assign       = "UART3";
+UART4.peripheral.txPin.$assign = "PB2";
+UART4.peripheral.rxPin.$assign = "PB3";
+UART4.txPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric16";
+UART4.rxPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric17";
+
+// ADAS 决策帧链路 (RK3568 -> MSPM0): 115200 8N1, 12 字节帧
+//   主机 TX -> PB5(UART1_RX); 主机 RX <- PB4(UART1_TX, 回传暂未使用)
+UART5.$name                    = "UART_1";
+UART5.enabledInterrupts        = ["RX"];
+UART5.targetBaudRate           = 115200;
+UART5.peripheral.$assign       = "UART1";
+UART5.peripheral.txPin.$assign = "PB4";
+UART5.peripheral.rxPin.$assign = "PB5";
+UART5.txPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric24";
+UART5.rxPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric25";
+
+/**
+ * Pinmux cache cleared — SysConfig will re-solve with new pin assignments.
+ */

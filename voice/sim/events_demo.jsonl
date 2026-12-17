@@ -1,0 +1,16 @@
+{"alarm":0,"state":1,"speed":20,"limit":0,"tl":0,"lane":2}
+{"alarm":0,"state":1,"speed":22,"limit":0,"tl":0,"lane":2}
+{"alarm":0,"state":1,"speed":25,"limit":40,"tl":0,"lane":2}
+{"alarm":0,"state":1,"speed":28,"limit":40,"tl":1,"lane":2}
+{"alarm":1,"state":4,"speed":30,"limit":40,"tl":1,"lane":2}
+{"alarm":1,"state":4,"speed":30,"limit":40,"tl":1,"lane":2}
+{"alarm":3,"state":9,"speed":20,"limit":40,"tl":1,"lane":2,"zone":1}
+{"alarm":4,"state":10,"speed":18,"limit":40,"tl":1,"lane":2,"zone":0}
+{"alarm":7,"state":1,"speed":15,"limit":40,"tl":1,"lane":2,"zone":2}
+{"alarm":2,"state":7,"speed":15,"limit":40,"tl":1,"lane":2}
+{"alarm":6,"state":1,"speed":55,"limit":40,"tl":1,"lane":2}
+{"alarm":5,"state":8,"speed":40,"limit":40,"tl":1,"lane":2,"side":1}
+{"alarm":0,"state":13,"speed":20,"limit":40,"tl":1,"lane":2}
+{"alarm":0,"state":12,"speed":20,"limit":40,"tl":1,"lane":2}
+{"alarm":0,"state":5,"speed":20,"limit":40,"tl":1,"lane":2}
+{"alarm":0,"state":13,"speed":20,"limit":40,"tl":2,"lane":2}
